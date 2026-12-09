@@ -1,7 +1,7 @@
 #include "graphics/window/Window.h"
 #include <iostream>
 
-Window::Window(const int h, const int w) : HEIGHT(h), WIDTH(w)  //constructors
+Window::Window(const int w, const int h) : HEIGHT(h), WIDTH(w)  //constructors
 {
 
     //empty :>
