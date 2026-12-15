@@ -1,5 +1,7 @@
 #include "graphics/objects/buffer/VBO.h"
 
+//Vertex Buffer Object =====================================
+
 VBO::VBO() = default;
 
 void VBO::setBufferData(std::span<const std::byte> data) const {
@@ -12,9 +14,7 @@ void VBO::init(){
 
 }
 
-GLuint VBO::getID() const {
-	return ID;
-}
+
 
 VBO::~VBO()
 {

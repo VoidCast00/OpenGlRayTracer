@@ -13,9 +13,7 @@ void EBO::init(){
 	glCreateBuffers(1, &ID);
 }
 
-GLuint EBO::getID() const {
-	return ID;
-}
+
 
 
 EBO::~EBO()

@@ -2,7 +2,6 @@
 #define VAO_CLASS_H
 
 #include<glad/glad.h>
-#include "util/non_copyable.h"
 
 
 //Vertex Array Object ===============================
@@ -11,7 +10,7 @@
 #include "graphics/objects/buffer/VBO.h"
 #include "graphics/objects/buffer/EBO.h"
 
-class VAO:non_copyable
+class VAO : GLObject
 {
 private:
 	GLuint ID{};

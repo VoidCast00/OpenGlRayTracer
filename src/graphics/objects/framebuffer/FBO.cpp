@@ -35,9 +35,6 @@ void FBO::Unbind() const
 }
 
 
-GLuint FBO::getID() const {
-    return ID;
-}
 
 GLuint FBO::getTextureID() const {
     return textureColorBufferID;

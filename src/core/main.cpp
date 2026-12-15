@@ -15,7 +15,7 @@ void GLAPIENTRY debugCallback(GLenum source, GLenum type, GLuint id, GLenum seve
 float deltaTime = 0;
 float lastTime = 0;
 int main(){
-    // Two phase init can be problematic when it crashed  
+    // two phase init can be problematic when it crashed
     Window window(800, 600);
     Shader shader(generated_shaders::default_vert, generated_shaders::default_frag);
     Shader screenShader(generated_shaders::screen_vert, generated_shaders::screen_frag);

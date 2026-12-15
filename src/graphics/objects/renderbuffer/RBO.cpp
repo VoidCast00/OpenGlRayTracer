@@ -4,7 +4,9 @@
 //Render Buffer Object ======================
 
 //INCOMPLETE
-//@Todo update render buffer with the new DSA (direct state acces)
+//@Todo update render buffer with the new DSA (direct state access)
+
+
 RBO::RBO()=default;
 
 void RBO::init(){

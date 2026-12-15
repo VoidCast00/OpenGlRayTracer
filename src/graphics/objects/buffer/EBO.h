@@ -4,19 +4,16 @@
 #include <cstddef>
 #include <span>
 #include<glad/glad.h>
-#include "util/non_copyable.h"
+#include "graphics//objects/GLObject.h"
 
 //Element Buffer Objects=====================
 
-class EBO : non_copyable
+class EBO : public GLObject
 {
-private:
-	GLuint ID{}; // automatically initialized to zero
 public:
 
 	EBO();
 	~EBO();
-	[[nodiscard]] GLuint getID()const; // warn the user when the output is not used
 	void setBufferData(std::span<const std::byte> data) const;
 	void init();
 };

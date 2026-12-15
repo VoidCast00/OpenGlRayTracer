@@ -3,16 +3,16 @@
 
 #include<glad/glad.h>
 #include "util/non_copyable.h"
+#include "graphics/objects/GLObject.h"
 
 //@todo update to Direct State Access
 //Render Buffer Object ======================
 
 
 
-class RBO:non_copyable
+class RBO: GLObject
 {
 public:
-    GLuint ID{};
     RBO();
     ~RBO();
     void init();
