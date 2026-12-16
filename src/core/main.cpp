@@ -7,16 +7,13 @@
 #include "graphics/rendering/renderer/Renderer.h"
 #include "graphics/ImageLoader/ImageTexture.h"
 #include "graphics/ImageLoader/ImageLoader.h"
+#include <optional>
 
 
-void GLAPIENTRY debugCallback(GLenum source, GLenum type, GLuint id, GLenum severity,
-                             GLsizei length, const GLchar* message, const void* userParam);
-
-float deltaTime = 0;
-float lastTime = 0;
 int main(){
-    // two phase init can be problematic when it crashed
-    Window window(800, 600);
+    float deltaTime = 0;
+    float lastTime = 0;
+    std::optional<Window> window;
     Shader shader(generated_shaders::default_vert, generated_shaders::default_frag);
     Shader screenShader(generated_shaders::screen_vert, generated_shaders::screen_frag);
     Renderer renderer;
@@ -39,16 +36,7 @@ int main(){
     if (loc != -1) {
         glUniform1i(loc, 0);
     }
-    // Enable debug output (OpenGL 4.3+)
-    if (glDebugMessageCallback != nullptr) {
-        glEnable(GL_DEBUG_OUTPUT);
-        glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
-        glDebugMessageCallback(debugCallback, nullptr);
-        glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE);
-        std::cout << "✓ OpenGL 4.6 Debug Mode Enabled" << std::endl;
-    } else {
-        std::cout << "⚠ OpenGL Debug Output not supported" << std::endl;
-    }
+
 
     //LOOP=====================================LOOP//
     while(!glfwWindowShouldClose(window.window))
