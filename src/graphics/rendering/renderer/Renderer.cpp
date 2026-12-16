@@ -2,8 +2,12 @@
 #include <cstddef>
 
 
-Renderer::Renderer() = default;
+Renderer::Renderer():
+    _ebo(drawType),
+    _vbo(drawType)
+{
 
+};
 Renderer::~Renderer()
 {
 
@@ -43,7 +47,7 @@ void Renderer::init()
 
 
     screenVBO.setBufferData(std::as_bytes(std::span(screenVertices)));
-    screenVAO.attachVertexBuffer(0, screenVBO, sizeof(ScreenVertex));
+    screenVAO.attachVertexBuffer(0, screenVBO.getID(), sizeof(ScreenVertex));
     screenVAO.addAttrib(0, 0, 2, GL_FLOAT, offsetof(ScreenVertex, x));
     screenVAO.addAttrib(1, 0, 2, GL_FLOAT, offsetof(ScreenVertex, u));
 
@@ -53,8 +57,8 @@ void Renderer::init()
     ebo.setBufferData(std::as_bytes(std::span(indices)));
 
 
-    vao.attachVertexBuffer(0, vbo, sizeof(Vertex));
-    vao.attachElementBuffer(ebo);
+    vao.attachVertexBuffer(0, vbo.getID(), sizeof(Vertex));
+    vao.attachElementBuffer(ebo.getID());
     vao.addAttrib(0, 0, 3, GL_FLOAT, offsetof(Vertex, x));
     vao.addAttrib(1,0,3, GL_FLOAT, offsetof(Vertex, r));
     vao.addAttrib(2,0,2, GL_FLOAT, offsetof(Vertex, u));

@@ -8,12 +8,13 @@
 #include <GLFW/glfw3.h>
 #include "util/vertex.h"
 #include "graphics/objects/framebuffer/FBO.h"
-#include "stb_image.h"
+#include "graphics/objects/buffer/bufferObject.h"
 #include "util/non_copyable.h"
 class Renderer : non_copyable
 {
 
 public:
+    static constexpr GLenum drawType = GL_STATIC_DRAW;
     Renderer();
     ~Renderer();
     void init();
@@ -41,6 +42,9 @@ public:
     FBO fbo;
 
 private:
+
+    bufferObject _vbo;
+    bufferObject _ebo;
 
     VAO vao;
     VBO vbo;

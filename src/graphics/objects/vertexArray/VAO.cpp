@@ -1,5 +1,4 @@
 #include "graphics/objects/vertexArray/VAO.h"
-
 //Vertex Array Object ===============================
 
 VAO::VAO()=default;
@@ -8,12 +7,15 @@ void VAO::init(){
 	 glCreateVertexArrays(1, &ID);
 }
 
-void VAO::attachVertexBuffer(GLuint slot, const VBO& vbo, GLsizei stride) const {
-	glVertexArrayVertexBuffer(ID, slot, vbo.getID(), 0, stride);
+
+
+void VAO::attachVertexBuffer(GLuint slot, const GLuint& vboID, GLsizei stride) const {
+	glVertexArrayVertexBuffer(ID, slot, vboID, 0, stride);
 }
 
-void VAO::attachElementBuffer(const EBO& ebo) const {
-	glVertexArrayElementBuffer(ID, ebo.getID());
+
+void VAO::attachElementBuffer(const GLuint& eboID) const {
+	glVertexArrayElementBuffer(ID, eboID);
 }
 
 
