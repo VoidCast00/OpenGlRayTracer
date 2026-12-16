@@ -6,7 +6,7 @@
 bufferObject::bufferObject(GLenum type):
     bufferType(type)
 {
-    glCreateBuffers(1, &ID);
+    //glCreateBuffers(1, &ID);
 }
 
 bufferObject::~bufferObject()
