@@ -2,8 +2,6 @@
 #define OPENGLRAYTRACER_RENDERER_H
 
 #include "graphics/objects/vertexArray/VAO.h"
-#include "graphics/objects/buffer/VBO.h"
-#include "graphics/objects/buffer/EBO.h"
 #include <vector>
 #include <GLFW/glfw3.h>
 #include "util/vertex.h"
@@ -18,7 +16,6 @@ public:
     Renderer();
     ~Renderer();
     void allocateMem(size_t sizeV, size_t sizeI);
-
 
     void DrawElements() const;
     std::vector<Vertex> vertices{};
@@ -35,12 +32,13 @@ public:
 
 
 
- //@todo temp
-    VAO screenVAO;
-    VBO screenVBO;
+    //@todo getter for IDs  and move them into private
     FBO fbo;
+    VAO screenVAO;
+
 
 private:
+    bufferObject screenVBO;
 
     bufferObject vbo;
     bufferObject ebo;

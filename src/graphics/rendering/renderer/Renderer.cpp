@@ -3,14 +3,14 @@
 
 
 Renderer::Renderer():
-    ebo(drawType),
-    vbo(drawType)
+    screenVBO(drawType),
+    vbo(drawType),
+    ebo(drawType)
 {
 
     //generate all of the buffers
     //===========================//
     screenVAO.init();
-    screenVBO.init();
     vao.init();
     fbo.init();
 
