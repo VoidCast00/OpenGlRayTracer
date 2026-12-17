@@ -8,6 +8,13 @@ Shader::Shader(const char* vertexSource, const char* fragmentSource)
     :
     m_vertexSource(vertexSource),
     m_fragmentSource(fragmentSource) {
+
+    if (ID != 0) {
+        glDeleteProgram(ID);
+        ID = 0;
+    }
+
+    ID = CreateProgram(m_vertexSource, m_fragmentSource);
 }
 
 Shader::~Shader() {
@@ -16,14 +23,7 @@ Shader::~Shader() {
     }
 }
 
-void Shader::init() {
-    if (ID != 0) {
-        glDeleteProgram(ID);
-        ID = 0;
-    }
 
-    ID = CreateProgram(m_vertexSource, m_fragmentSource);
-}
 
 void Shader::use() const {
     glUseProgram(ID);

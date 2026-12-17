@@ -14,16 +14,18 @@ int main(){
     float deltaTime = 0;
     float lastTime = 0;
     std::optional<Window> window;
-    Shader shader(generated_shaders::default_vert, generated_shaders::default_frag);
-    Shader screenShader(generated_shaders::screen_vert, generated_shaders::screen_frag);
-    Renderer renderer;
+    std::optional<Shader> shader;
+    std::optional <Shader> screenShader;
+    std::optional <Renderer> renderer;
     ImageTexture imageTexture;
     try{
         window.emplace(100,100);
-        shader.init();
-        screenShader.init();
-        renderer.init();
-        imageTexture = ImageLoader::loadImage("../assets/textures/container.jpg"); //current path is "OpenGlRayTracer/cmake-build-debug" therefore i need to use the ..
+        shader.emplace(generated_shaders::default_vert, generated_shaders::default_frag);
+        screenShader.emplace(generated_shaders::screen_vert, generated_shaders::screen_frag);
+        renderer.emplace();
+        imageTexture = ImageLoader::loadImage("../assets/textures/container.jpg");
+        //current path is "OpenGlRayTracer/cmake-build-debug" thats why i need to use the ..
+        //@todo compile the image into bytes and store it in code
 
     }catch (const std::runtime_error& error) {
         std::cerr << error.what() << std::endl;
@@ -31,8 +33,8 @@ int main(){
     }
 
 
-    screenShader.use();
-    GLint loc = glGetUniformLocation(screenShader.ID, "screenTexture");
+    screenShader->use();
+    GLint loc = glGetUniformLocation(screenShader->ID, "screenTexture");
     if (loc != -1) {
         glUniform1i(loc, 0);
     }
@@ -48,30 +50,30 @@ int main(){
         lastTime = currentFrame;
         //proces input
         //============//
-        window->processInput(&shader);
+        window->processInput(&shader.value());
 
 
 
         //@todo make this whole function commented and split it into smaller more understandable functions
-        renderer.fbo.Bind();
+        renderer->fbo.Bind();
             //glEnable(GL_DEPTH_TEST); // future proofing for 3D
 
             glClearColor(0.2f, 0.2333f, 0.3f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT);
 
-            shader.use();
+            shader->use();
             glBindTexture(GL_TEXTURE_2D, imageTexture.ID);
-            renderer.DrawElements();
-        renderer.fbo.Unbind();
+            renderer->DrawElements();
+        renderer->fbo.Unbind();
         //glDisable(GL_DEPTH_TEST); // future proofing for 3D
 
 
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        screenShader.use();
-        renderer.screenVAO.Bind();
-        glBindTexture(GL_TEXTURE_2D, renderer.fbo.getTextureID());
+        screenShader->use();
+        renderer->screenVAO.Bind();
+        glBindTexture(GL_TEXTURE_2D, renderer->fbo.getTextureID());
         glDrawArrays(GL_TRIANGLES, 0,6);
 
 

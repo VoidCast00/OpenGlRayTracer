@@ -7,18 +7,6 @@ Renderer::Renderer():
     _vbo(drawType)
 {
 
-};
-Renderer::~Renderer()
-{
-
-
-    vertices.clear();
-    indices.clear();
-}
-
-
-void Renderer::init()
-{
     //generate all of the buffers
     //===========================//
     screenVAO.init();
@@ -36,7 +24,7 @@ void Renderer::init()
         {0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f}, // bottom right
         {-0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f}, // bottom left
         {-0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f}  // top left
-   };
+    };
     indices = {
         0, 1, 3, // first triangle
         1, 2, 3  // second triangle
@@ -65,7 +53,15 @@ void Renderer::init()
 
 
     fbo.generateTexture(800,600);
+};
+Renderer::~Renderer()
+{
+    vertices.clear();
+    indices.clear();
 }
+
+
+
 
 void Renderer::allocateMem( size_t sizeV, size_t sizeI)
 {

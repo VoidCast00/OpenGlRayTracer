@@ -12,7 +12,6 @@ public:
     Shader(const char* vertexSource, const char* fragmentSource);
     ~Shader();
 
-    void init();
     void use() const;
 
     void setData(const std::string &varName, bool data) const;
