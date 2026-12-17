@@ -17,7 +17,6 @@ public:
     static constexpr GLenum drawType = GL_STATIC_DRAW;
     Renderer();
     ~Renderer();
-    void init();
     void allocateMem(size_t sizeV, size_t sizeI);
 
 
@@ -43,12 +42,11 @@ public:
 
 private:
 
-    bufferObject _vbo;
-    bufferObject _ebo;
+    bufferObject vbo;
+    bufferObject ebo;
 
     VAO vao;
-    VBO vbo;
-    EBO ebo;
+
 
 
     //EBO screenEBO;

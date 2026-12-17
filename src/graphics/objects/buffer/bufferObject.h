@@ -16,8 +16,8 @@ protected:
 
 public:
     void setBufferData(std::span<const std::byte> data) const;
-    void init();
-    explicit bufferObject(GLenum type); // avoid bufferObject = ..data.. so no automatic conversion
+
+    explicit bufferObject(GLenum type); // avoids > bufferObject = ..data.. so no automatic conversion
     ~bufferObject();
 
 };

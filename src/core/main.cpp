@@ -17,6 +17,7 @@ int main(){
     std::optional<Shader> shader;
     std::optional <Shader> screenShader;
     std::optional <Renderer> renderer;
+    //@todo move image loader into optional
     ImageTexture imageTexture;
     try{
         window.emplace(100,100);
