@@ -3,21 +3,6 @@
 
 Window::Window(const int w, const int h) : HEIGHT(h), WIDTH(w)  //constructors
 {
-
-    //empty :>
-}
-
-Window::~Window(){
-    if (window){
-        glfwDestroyWindow(window);
-        window = nullptr;
-    }
-    glfwTerminate();
-}
-
-
-void Window::init()
-{
     glfwSetErrorCallback(glfwErrorCallback); // set a error callback for handling errors
     if (!glfwInit()) //chek for correct initialization
     {
@@ -42,8 +27,17 @@ void Window::init()
         throw std::runtime_error("failed to load glad");
     }
     glViewport(0, 0, 800, 600);
-    
+
 }
+
+Window::~Window(){
+    if (window){
+        glfwDestroyWindow(window);
+        window = nullptr;
+    }
+    glfwTerminate();
+}
+
 
 void Window::glfwErrorCallback(const int error, const char* description) {
     std::printf("Error %d: %s\n", error, description);

@@ -20,7 +20,6 @@ public:
      GLFWwindow* window{};
      Window(int h, int w);
      ~Window();
-     void init();
      void processInput(const Shader* shader);
 
      

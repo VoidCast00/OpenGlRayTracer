@@ -19,7 +19,7 @@ int main(){
     Renderer renderer;
     ImageTexture imageTexture;
     try{
-        window.init();
+        window.emplace(100,100);
         shader.init();
         screenShader.init();
         renderer.init();
@@ -39,7 +39,7 @@ int main(){
 
 
     //LOOP=====================================LOOP//
-    while(!glfwWindowShouldClose(window.window))
+    while(!glfwWindowShouldClose(window->window))
     {
         //time logic
         //==============//
@@ -48,7 +48,7 @@ int main(){
         lastTime = currentFrame;
         //proces input
         //============//
-        window.processInput(&shader);
+        window->processInput(&shader);
 
 
 
@@ -76,92 +76,13 @@ int main(){
 
 
 
-
         //glfw - swap buffers and poll inpout + output events (keypress, mouse move ...);
         //================================================================================//
-        glfwSwapBuffers(window.window);
+        glfwSwapBuffers(window->window);
         glfwPollEvents();
     }
 
 
-
-
     //END
     return 0;
-}
-
-
-
-
-void GLAPIENTRY debugCallback(GLenum source, GLenum type, GLuint id, GLenum severity,
-                             GLsizei length, const GLchar* message, const void* userParam) {
-    // Ignore some non-critical notifications
-    if (id == 131169 || id == 131185 || id == 131218 || id == 131204) return;
-
-    std::string sourceStr, typeStr, severityStr;
-
-    // Source
-    switch(source) {
-        case GL_DEBUG_SOURCE_API: sourceStr = "API"; break;
-        case GL_DEBUG_SOURCE_WINDOW_SYSTEM: sourceStr = "WINDOW_SYSTEM"; break;
-        case GL_DEBUG_SOURCE_SHADER_COMPILER: sourceStr = "SHADER_COMPILER"; break;
-        case GL_DEBUG_SOURCE_THIRD_PARTY: sourceStr = "THIRD_PARTY"; break;
-        case GL_DEBUG_SOURCE_APPLICATION: sourceStr = "APPLICATION"; break;
-        case GL_DEBUG_SOURCE_OTHER: sourceStr = "OTHER"; break;
-        default: sourceStr = "UNKNOWN"; break;
-    }
-
-    // Type
-    switch(type) {
-        case GL_DEBUG_TYPE_ERROR: typeStr = "ERROR"; break;
-        case GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR: typeStr = "DEPRECATED_BEHAVIOR"; break;
-        case GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR: typeStr = "UNDEFINED_BEHAVIOR"; break;
-        case GL_DEBUG_TYPE_PORTABILITY: typeStr = "PORTABILITY"; break;
-        case GL_DEBUG_TYPE_PERFORMANCE: typeStr = "PERFORMANCE"; break;
-        case GL_DEBUG_TYPE_MARKER: typeStr = "MARKER"; break;
-        case GL_DEBUG_TYPE_PUSH_GROUP: typeStr = "PUSH_GROUP"; break;
-        case GL_DEBUG_TYPE_POP_GROUP: typeStr = "POP_GROUP"; break;
-        case GL_DEBUG_TYPE_OTHER: typeStr = "OTHER"; break;
-        default: typeStr = "UNKNOWN"; break;
-    }
-
-    // Severity
-    switch(severity) {
-        case GL_DEBUG_SEVERITY_HIGH: severityStr = "HIGH"; break;
-        case GL_DEBUG_SEVERITY_MEDIUM: severityStr = "MEDIUM"; break;
-        case GL_DEBUG_SEVERITY_LOW: severityStr = "LOW"; break;
-        case GL_DEBUG_SEVERITY_NOTIFICATION: severityStr = "NOTIFICATION"; break;
-        default: severityStr = "UNKNOWN"; break;
-    }
-
-    std::cerr << "┌─ OpenGL Debug ─────────────────────\n"
-              << "│ ID: " << id << "\n"
-              << "│ Source: " << sourceStr << "\n"
-              << "│ Type: " << typeStr << "\n"
-              << "│ Severity: " << severityStr << "\n"
-              << "│ Message: " << message << "\n"
-              << "└────────────────────────────────────\n" << std::endl;
-
-    if (type == GL_DEBUG_TYPE_ERROR) {
-        std::exit(-1);  // Exit on errors
-    }
-}
-
-void checkGLErrors(const char* operation) {
-    GLenum error;
-    while ((error = glGetError()) != GL_NO_ERROR) {
-        std::string errorStr;
-        switch(error) {
-            case GL_INVALID_ENUM: errorStr = "INVALID_ENUM"; break;
-            case GL_INVALID_VALUE: errorStr = "INVALID_VALUE"; break;
-            case GL_INVALID_OPERATION: errorStr = "INVALID_OPERATION"; break;
-            case GL_STACK_OVERFLOW: errorStr = "STACK_OVERFLOW"; break;
-            case GL_STACK_UNDERFLOW: errorStr = "STACK_UNDERFLOW"; break;
-            case GL_OUT_OF_MEMORY: errorStr = "OUT_OF_MEMORY"; break;
-            case GL_INVALID_FRAMEBUFFER_OPERATION: errorStr = "INVALID_FRAMEBUFFER_OPERATION"; break;
-            default: errorStr = "UNKNOWN_ERROR"; break;
-        }
-        std::cerr << "❌ OpenGL Error after '" << operation << "': " << errorStr << " (0x"
-                  << std::hex << error << std::dec << ")" << std::endl;
-    }
 }
