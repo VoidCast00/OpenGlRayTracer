@@ -3,6 +3,7 @@
 
 #include<glad/glad.h>
 #include "graphics/objects/GLObject.h"
+#include "graphics/objects/texture/textureObject.h"
 
 //@todo update to Direct State Access
 
@@ -12,16 +13,16 @@
 class FBO : GLObject
 {
 private:
-    GLuint textureColorBufferID{};
+    textureObject texture_object;
 
 public:
     FBO();
     ~FBO();
 
-    [[nodiscard]] GLuint getTextureID() const;
-    void init();
+    void resize(unsigned short w, unsigned short h);
     void generateTexture(int width, int height) ;
     void Bind() const;
+    GLuint getTextureID();
     void Unbind() const;
 };
 

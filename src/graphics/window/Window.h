@@ -13,8 +13,8 @@
 class Window
 {
 public:
-     const unsigned int HEIGHT;
-     const unsigned int WIDTH;
+     unsigned int HEIGHT;
+     unsigned int WIDTH;
      double cameraPosX = 0;
      double cameraPosY = 0;
      GLFWwindow* window{};
@@ -24,7 +24,7 @@ public:
 
      
 private:
-     void static framebuffer_size_callback (GLFWwindow* window,  int width,  int height);
+     void static framebuffer_size_callback ( unsigned short width,  unsigned short height);
      void static glfwErrorCallback(int error, const char* description);
 
 };

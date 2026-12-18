@@ -12,7 +12,6 @@ Renderer::Renderer():
     //===========================//
     screenVAO.init();
     vao.init();
-    fbo.init();
 
 
 
