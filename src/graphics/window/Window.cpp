@@ -43,7 +43,7 @@ void Window::glfwErrorCallback(const int error, const char* description) {
     std::printf("Error %d: %s\n", error, description);
 }
 
-void Window::framebuffer_size_callback( unsigned short width, unsigned short height)
+void Window::framebuffer_size_callback( GLFWwindow *window,  int width,  int height)
 {
     glViewport(0, 0, width, height);
 

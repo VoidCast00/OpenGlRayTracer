@@ -24,7 +24,7 @@ public:
 
      
 private:
-     void static framebuffer_size_callback ( unsigned short width,  unsigned short height);
+     void static framebuffer_size_callback (GLFWwindow *window, int   width, int  height);
      void static glfwErrorCallback(int error, const char* description);
 
 };

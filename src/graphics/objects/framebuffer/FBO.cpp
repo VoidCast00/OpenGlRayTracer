@@ -9,7 +9,9 @@ FBO::FBO():
 };
 
 
-void FBO::generateTexture(int width, int height){
+
+void FBO::generateTexture
+		(int width, int height){
     Bind();
 
     glNamedFramebufferTexture(ID,GL_COLOR_ATTACHMENT0, texture_object.getID(), 0);
