@@ -20,7 +20,12 @@ int main(){
     //@todo move image loader into optional
     ImageTexture imageTexture;
     try{
-        window.emplace(100,100);
+        window.emplace(100,100, [&renderer](int w, int h) {
+            if( renderer){
+                renderer->fbo.resize(w,h);
+            }
+        }
+            );
         shader.emplace(generated_shaders::default_vert, generated_shaders::default_frag);
         screenShader.emplace(generated_shaders::screen_vert, generated_shaders::screen_frag);
         renderer.emplace();

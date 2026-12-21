@@ -10,8 +10,7 @@ FBO::FBO():
 
 
 
-void FBO::generateTexture
-		(int width, int height){
+void FBO::generateTexture(int width, int height) const {
     Bind();
 
     glNamedFramebufferTexture(ID,GL_COLOR_ATTACHMENT0, texture_object.getID(), 0);
@@ -39,7 +38,7 @@ FBO::~FBO()
     glDeleteFramebuffers(1, &ID);
 }
 
-void FBO::resize(unsigned short w, unsigned short h)
+void FBO::resize(int width, int height)
 {
-    texture_object.resize(w,h);
+    texture_object.resize(width,height);
 }

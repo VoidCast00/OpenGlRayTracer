@@ -1,7 +1,10 @@
 #include "graphics/window/Window.h"
 #include <iostream>
 
-Window::Window(const int w, const int h) : HEIGHT(h), WIDTH(w)  //constructors
+Window::Window(const int w, const int h, std::function<void(int,int)> resizeFunction) :
+    HEIGHT(h),
+    WIDTH(w),
+    resizeFBO_texture(std::move(resizeFunction))  //std::move prevents from storing the variable "resizeFunction" takes it over and resets it
 {
     glfwSetErrorCallback(glfwErrorCallback); // set a error callback for handling errors
     if (!glfwInit()) //chek for correct initialization
@@ -21,6 +24,7 @@ Window::Window(const int w, const int h) : HEIGHT(h), WIDTH(w)  //constructors
         throw std::runtime_error("failed to init glfw");
     }
     glfwMakeContextCurrent(window); // apply the window
+    glfwSetWindowUserPointer(window, this); // pass "this" - *Window* inside the "framebuffer_size_callback" function
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback); // set a function for resizing the window
 
     if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress))) {
@@ -46,6 +50,16 @@ void Window::glfwErrorCallback(const int error, const char* description) {
 void Window::framebuffer_size_callback( GLFWwindow *window,  int width,  int height)
 {
     glViewport(0, 0, width, height);
+
+    //  function "framebuffer_size_callback" is a static bc its and callback that is not directly called by the Window class but by GLFW itself plus it is a C library that only accepts plain function pointers
+    // that means i need to pass in  *this* as an input somehow
+
+    auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window)); // when using static cast avoid using the same type and use auto
+    if (self &&  self->resizeFBO_texture) {
+        self->resizeFBO_texture(width, height);
+
+    }
+
 
 }
 

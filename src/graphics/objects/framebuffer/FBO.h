@@ -19,8 +19,8 @@ public:
     FBO();
     ~FBO();
 
-    void resize(unsigned short w, unsigned short h);
-    void generateTexture(int width, int height) ;
+    void resize( int width,int height);
+    void generateTexture(int width, int height) const;
     void Bind() const;
     GLuint getTextureID();
     void Unbind() const;
