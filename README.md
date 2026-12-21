@@ -1,7 +1,7 @@
 ## OpenGl RayTracer
 
 > [!IMPORTANT]
-> This repo contains no AI-generated code, and it never will. AI tools may only be used for code review and learning.
+> This repo contains no  AI-generated code, and it never will. AI tools may only be used for code review and learning.
 > #### Exception:
 > * [generated_shaders.h](src/graphics/rendering/shader/generated_shaders.h)
 > * Hard Debugging.as
@@ -28,7 +28,7 @@ std::unique_ptr<Renderer> renderer
 std::make_unique<Renderer>()       //memroy alocated, safe to use
 ```
 
-#### more complications:
+## more complications:
 * function resize texture inside [FBO](src/graphics/objects/framebuffer/FBO.h) class needs to be called by the [Window](src/graphics/window/Window.h) function `framebuffer_size_callback` now this is an issue i can solve by using `std::function`
 ``` cpp
 // window.h — no FBO include no FBO decl
@@ -46,5 +46,13 @@ auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
 if (self &&  self->resizeFBO_texture) {
     self->resizeFBO_texture(width, height); 
 
+}
+```
+* when FBO  is createdthe texture size is set to 0,0 bc the FBO doesnt know the correct size at the start. so instead of passing the window size at the start tough renderer->FBO->Texture witch is pointless i utilize the already made function `framebuffer_size_callback`. After the [Renderer.cpp](src/graphics/rendering/renderer/Renderer.cpp) was emplaced (created [std::optional] ) the code calls `Window.notifyResize`. Mentioned Function gets the current size and calls the framebuffer callback:
+``` cpp
+void Window::notifyResize() const {
+    int w,h;
+    glfwGetWindowSize(window, &w, &h);
+    framebuffer_size_callback(window, w, h);
 }
 ```
