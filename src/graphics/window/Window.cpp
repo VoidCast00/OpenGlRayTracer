@@ -1,7 +1,7 @@
 #include "graphics/window/Window.h"
 #include <iostream>
 
-Window::Window(const int w, const int h, std::function<void(int,int)> resizeFunction) :
+Window::Window(GLsizei w, GLsizei h, std::function<void(int,int)> resizeFunction) :
     HEIGHT(h),
     WIDTH(w),
     resizeFBO_texture(std::move(resizeFunction))  //std::move prevents from storing the variable "resizeFunction" takes it over and resets it
@@ -30,7 +30,7 @@ Window::Window(const int w, const int h, std::function<void(int,int)> resizeFunc
     if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress))) {
         throw std::runtime_error("failed to load glad");
     }
-    glViewport(0, 0, 800, 600);
+    glViewport(0, 0, WIDTH, HEIGHT);
 
 }
 
@@ -97,4 +97,10 @@ void Window::processInput(const Shader* shader)
         //std::cout << cameraPosY<< "\n";
     }
    // std::cout.flush();
+}
+
+void Window::notifyResize() const {
+    int w,h;
+    glfwGetWindowSize(window, &w, &h);
+    framebuffer_size_callback(window, w, h);
 }

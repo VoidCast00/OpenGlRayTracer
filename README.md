@@ -1,5 +1,11 @@
 ## OpenGl RayTracer
 
+> [!IMPORTANT]
+> This repo contains no AI-generated code, and it never will. AI tools may only be used for code review and learning.
+> #### Exception:
+> * [generated_shaders.h](src/graphics/rendering/shader/generated_shaders.h)
+> * Hard Debugging.as
+
 - a project to learn newer OpenGl functions like DSA (direct state access)
 - Learning new ways to manage RAII
 - **Right now i am focused on updating from old Opengl 3.3 to OpenGl 4.5**
@@ -8,7 +14,7 @@
 - `Done` Remove Two-Phase initialization
 - `Done` switch to using **Uniqe Pointer** or **Optional** 
 - `Done` FBO texture resize function is now passed inside the window resize callback 
--  Write the texture resize function => its immutable storage so it needs to be deleted first and aster that new texture created  with correct size
+- `Done` Write the texture resize function => its immutable storage so it needs to be deleted first and aster that new texture created  with correct size
 
 ### Stack (inline):
 ```cpp 
@@ -42,8 +48,3 @@ if (self &&  self->resizeFBO_texture) {
 
 }
 ```
-> [!IMPORTANT]
-> This repo contains no AI-generated code, and it never will. AI tools may only be used for code review and learning.
-> #### Exception:
-> * [generated_shaders.h](src/graphics/rendering/shader/generated_shaders.h)
-> * Hard Debugging.as

@@ -1,11 +1,12 @@
 #include "graphics/objects/framebuffer/FBO.h"
+
+#include <stdexcept>
 //Frame Buffer Object =============================
 
 FBO::FBO():
-    texture_object(800,800)
+    texture_object(0,0) //wait for instant resize after the window is created and correct size is set
 {
     glCreateFramebuffers(1, &ID);
-
 };
 
 
@@ -41,4 +42,10 @@ FBO::~FBO()
 void FBO::resize(int width, int height)
 {
     texture_object.resize(width,height);
+    glNamedFramebufferTexture(ID,GL_COLOR_ATTACHMENT0 ,getTextureID(),0);
+
+    if (glCheckNamedFramebufferStatus(ID, GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        throw std::runtime_error("FBO incomplete after resize");
+    }
+
 }

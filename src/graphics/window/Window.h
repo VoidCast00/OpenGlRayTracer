@@ -14,14 +14,15 @@ class Window:non_copyable
 {
 public:
      std::function<void(int,int)> resizeFBO_texture;
-     unsigned int HEIGHT;
-     unsigned int WIDTH;
+     GLsizei HEIGHT;
+     GLsizei WIDTH;
      double cameraPosX = 0;
      double cameraPosY = 0;
      GLFWwindow* window{};
      Window(int h, int w, std::function<void(int,int)> resizeFunction);
      ~Window();
      void processInput(const Shader* shader);
+     void notifyResize() const;
 
      
 private:

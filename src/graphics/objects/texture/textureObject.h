@@ -8,10 +8,13 @@ class textureObject : public GLObject
 {
 private:
     constexpr static GLenum TYPE = GL_TEXTURE_2D;
+    void create(GLsizei w, GLsizei h);
+    GLsizei width{};
+    GLsizei height{};
 public:
-    textureObject(unsigned short w, unsigned short h);
+    textureObject(GLsizei w, GLsizei h);
     ~textureObject();
-    void resize(unsigned short w, unsigned short h);
+    void resize(GLsizei w, GLsizei h);
 };
 
 

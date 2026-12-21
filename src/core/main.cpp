@@ -20,15 +20,13 @@ int main(){
     //@todo move image loader into optional
     ImageTexture imageTexture;
     try{
-        window.emplace(100,100, [&renderer](int w, int h) {
-            if( renderer){
-                renderer->fbo.resize(w,h);
-            }
-        }
-            );
+        window.emplace(800,800, [&renderer](int w, int h) {
+            if( renderer) { renderer->fbo.resize(w,h); }
+        });
         shader.emplace(generated_shaders::default_vert, generated_shaders::default_frag);
         screenShader.emplace(generated_shaders::screen_vert, generated_shaders::screen_frag);
         renderer.emplace();
+        window->notifyResize(); // resize the window so it calls the  frame buffer resize callback and  resizes the FBO texture into correct size
         imageTexture = ImageLoader::loadImage("../assets/textures/container.jpg");
         //current path is "OpenGlRayTracer/cmake-build-debug" thats why i need to use the ..
         //@todo compile the image into bytes and store it in code
