@@ -25,4 +25,6 @@ textureObject::~textureObject()
 void textureObject::resize(unsigned short w, unsigned short h)
 {
     // glTextureStorage2D is immutable storage so i need to destroy and recreate it
+
+
 }

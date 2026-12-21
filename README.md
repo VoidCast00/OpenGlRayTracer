@@ -7,7 +7,7 @@
 ## todo:
 - `Done` Remove Two-Phase initialization
 - `Done` switch to using **Uniqe Pointer** or **Optional** 
-- `Done` 
+- `Done` FBO texture resize function is now passed inside the window resize callback 
 
 ### Stack (inline):
 ```cpp 
@@ -22,15 +22,25 @@ std::make_unique<Renderer>()       //memroy alocated, safe to use
 ```
 
 #### more complications:
-* i need to call a [FBO](src/graphics/objects/framebuffer/FBO.h) function inside the [Window](src/graphics/window/Window.h) function `framebuffer_size_callback` now this is an issue i can solve by using `std::function`
+* function resize texture inside [FBO](src/graphics/objects/framebuffer/FBO.h) class needs to be called by the [Window](src/graphics/window/Window.h) function `framebuffer_size_callback` now this is an issue i can solve by using `std::function`
 ``` cpp
 // window.h — no FBO include no FBO decl
 void onFramebufferResize(std::function<void(int,int)> callback);
 // main.cpp 
 window.onFramebufferResize([&](int w, int h){ fbo.resize(w, h); });
 ```
+* Function `framebuffer_size_callback` is a static function that  is called by GLFW (a C library that only accepts functions as pointer) witch means it has no idea about the `Window`. **Solution:** by using `glfwSetWindowUserPointer`  and passing in the current window context and `this` the callback function can retrieve it by using `glfwGetWindowUserPointer` 
+``` cpp
+//after window context was created and applied 
+glfwSetWindowUserPointer(window, this);
 
+//using the resize function inside the callback 
+auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window)); 
+if (self &&  self->resizeFBO_texture) {
+    self->resizeFBO_texture(width, height); 
 
+}
+```
 > [!IMPORTANT]
 > This repo contains no AI-generated code, and it never will. AI tools may only be used for code review and learning.
 > #### Exception:
