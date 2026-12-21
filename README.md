@@ -8,6 +8,7 @@
 - `Done` Remove Two-Phase initialization
 - `Done` switch to using **Uniqe Pointer** or **Optional** 
 - `Done` FBO texture resize function is now passed inside the window resize callback 
+-  Write the texture resize function => its immutable storage so it needs to be deleted first and aster that new texture created  with correct size
 
 ### Stack (inline):
 ```cpp 
