@@ -1,6 +1,8 @@
 #ifndef OPENGLRAYTRACER_NON_COPYABLE_H
 #define OPENGLRAYTRACER_NON_COPYABLE_H
 
+
+// i need to somehow mak this even stronger
 class non_copyable
 {
 protected: //exposes internals to subclasses only

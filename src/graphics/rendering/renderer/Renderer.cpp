@@ -30,6 +30,8 @@ Renderer::Renderer():
 
     allocateMem(100,200);
 
+    static_assert(std::is_standard_layout_v<Vertex>); // a static compile-time chek that Vertex has simple predictable memory layout so offset can be used safely
+    static_assert(std::is_trivially_copyable_v<Vertex>); //no idea
 
     screenVBO.setBufferData(std::as_bytes(std::span(screenVertices)));
     screenVAO.attachVertexBuffer(0, screenVBO.getID(), sizeof(ScreenVertex));
