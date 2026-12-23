@@ -73,27 +73,27 @@ void Window::processInput(const Shader* shader)
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
     {
         cameraPosX += 0.04f;
-        shader->setData("x", static_cast<float>(cameraPosX));
+        shader->setData("x", cameraPosX);
         //std::cout << cameraPosX<< "\n";
     }
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
     {
         cameraPosX -= 0.04f;
-        shader->setData("x", static_cast<float>(cameraPosX));
+        shader->setData("x", cameraPosX);
         //std::cout << cameraPosX<< "\n ";
 
     }
     if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
     {
         cameraPosY += 0.04f;
-        shader->setData("y", static_cast<float>(cameraPosY));
+        shader->setData("y", cameraPosY);
         //std::cout << cameraPosY<< "\n";
 
     }
     if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
     {
         cameraPosY -= 0.04f;
-        shader->setData("y", static_cast<float>(cameraPosY));
+        shader->setData("y", cameraPosY);
         //std::cout << cameraPosY<< "\n";
     }
    // std::cout.flush();

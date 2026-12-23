@@ -16,12 +16,17 @@
 - `Done` FBO texture resize function is now passed inside the window resize callback 
 - `Done` Write the texture resize function => its immutable storage so it needs to be deleted first and aster that new texture created  with correct size
 - `Done` instead of 4 overloaded functions to send data inside [shader.cpp](src/graphics/rendering/shader/shader.cpp) i created one function with a template and static compile-time type chek 
+- In any GLFW callback or library that passes through C canot unwind `throw std::runtimer_error` I need to somehow go around it  
+
+
 ## - to learn:
  * std::string_view
  * struct Extent{uint32_t width, height;}
  * std::expected
  * std explicit
  * std::bit_cast
+ * `if (consteval){...}`
+ * concept - constrains on templates 
 
 
 ### Stack (inline):

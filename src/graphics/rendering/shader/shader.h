@@ -15,7 +15,7 @@ public:
     void use() const;
 
     template<typename  T>
-    void setData(const std::string &varName, T data)const;
+    void setData(const std::string& varName, T& data)const;
 
 
 
