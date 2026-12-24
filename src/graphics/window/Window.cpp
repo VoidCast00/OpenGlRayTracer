@@ -6,7 +6,7 @@
 static void APIENTRY debugCallback(GLenum, GLenum, GLuint id, GLenum severity,
                                    GLsizei, const GLchar* message, const void*)
 {
-    if (severity == GL_DEBUG_SEVERITY_NOTIFICATION) {return};
+    if (severity == GL_DEBUG_SEVERITY_NOTIFICATION) {return;}
     const char* level = { };
     if (severity == GL_DEBUG_SEVERITY_HIGH){level = "High!!";}
     else if (severity == GL_DEBUG_SEVERITY_MEDIUM){level = "Medium";}
@@ -44,6 +44,9 @@ Window::Window(GLsizei w, GLsizei h, std::function<void(int,int)> resizeFunction
     if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress))) {
         throw std::runtime_error("failed to load glad");
     }
+    glEnable(GL_DEBUG_OUTPUT);
+    glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
+    glDebugMessageCallback(debugCallback, nullptr);
     glViewport(0, 0, WIDTH, HEIGHT);
 
 }
