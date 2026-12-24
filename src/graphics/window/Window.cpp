@@ -37,6 +37,8 @@ Window::Window(GLsizei w, GLsizei h, std::function<void(int,int)> resizeFunction
     {
         throw std::runtime_error("failed to init glfw");
     }
+    glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE);
+
     glfwMakeContextCurrent(window); // apply the window
     glfwSetWindowUserPointer(window, this); // pass "this" - *Window* inside the "framebuffer_size_callback" function
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback); // set a function for resizing the window
@@ -79,6 +81,13 @@ void Window::framebuffer_size_callback( GLFWwindow *window,  int width,  int hei
 
 
 }
+void Window::notifyResize() const {
+    int w,h;
+    glfwGetWindowSize(window, &w, &h);
+    framebuffer_size_callback(window, w, h);
+}
+
+
 
 void Window::processInput(const Shader* shader)
 {
@@ -86,38 +95,12 @@ void Window::processInput(const Shader* shader)
     {
         glfwSetWindowShouldClose(window, true);
     }
-    return;
-    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
-    {
-        cameraPosX += 0.04f;
-        shader->setData("x", cameraPosX);
-        //std::cout << cameraPosX<< "\n";
-    }
-    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
-    {
-        cameraPosX -= 0.04f;
-        shader->setData("x", cameraPosX);
-        //std::cout << cameraPosX<< "\n ";
-
-    }
-    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
-    {
-        cameraPosY += 0.04f;
-        shader->setData("y", cameraPosY);
-        //std::cout << cameraPosY<< "\n";
-
-    }
-    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
-    {
-        cameraPosY -= 0.04f;
-        shader->setData("y", cameraPosY);
-        //std::cout << cameraPosY<< "\n";
-    }
-   // std::cout.flush();
+    //template
+    // if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+    // {
+    //     cameraPosX += 0.04f;
+    //     shader->setData("x", cameraPosX);
+    //     //std::cout << cameraPosX<< "\n";
+    // }
 }
 
-void Window::notifyResize() const {
-    int w,h;
-    glfwGetWindowSize(window, &w, &h);
-    framebuffer_size_callback(window, w, h);
-}

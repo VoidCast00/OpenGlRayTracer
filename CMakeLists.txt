@@ -44,6 +44,7 @@ add_executable(${PROJECT_NAME}
 )
 set_source_files_properties(include/glad/src/glad.c PROPERTIES COMPILE_OPTIONS "-w")
 target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_definitions(${PROJECT_NAME} PRIVATE ASSETS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/assets")
 
 add_dependencies(${PROJECT_NAME} generate_shaders)
 

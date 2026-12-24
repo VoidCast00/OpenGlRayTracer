@@ -27,8 +27,7 @@ int main(){
         screenShader.emplace(generated_shaders::screen_vert, generated_shaders::screen_frag);
         renderer.emplace();
         window->notifyResize(); // resize the window so it calls the  frame buffer resize callback and  resizes the FBO texture into correct size
-        imageTexture = ImageLoader::loadImage("../assets/textures/container.jpg");
-        //current path is "OpenGlRayTracer/cmake-build-debug" thats why i need to use the ..
+        imageTexture = ImageLoader::loadImage(ASSETS_DIR "/textures/container.jpg");
         //@todo compile the image into bytes and store it in code
 
     }catch (const std::runtime_error& error) {

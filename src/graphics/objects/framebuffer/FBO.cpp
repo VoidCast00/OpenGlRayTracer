@@ -4,7 +4,7 @@
 //Frame Buffer Object =============================
 
 FBO::FBO():
-    texture_object(0,0) //wait for instant resize after the window is created and correct size is set
+    texture_object(1,1) //wait for instant resize after the window is created and correct size is set
 {
     glCreateFramebuffers(1, &ID);
 };
