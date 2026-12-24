@@ -61,7 +61,7 @@ if (self &&  self->resizeFBO_texture) {
 
 }
 ```
-* when FBO  is createdthe texture size is set to 0,0 bc the FBO doesnt know the correct size at the start. so instead of passing the window size at the start tough renderer->FBO->Texture witch is pointless i utilize the already made function `framebuffer_size_callback`. After the [Renderer.cpp](src/graphics/rendering/renderer/Renderer.cpp) was emplaced (created [std::optional] ) the code calls `Window.notifyResize`. Mentioned Function gets the current size and calls the framebuffer callback:
+* when FBO  is createdthe texture size is set to 1,1 (0,0 would throw high severity warning) bc the FBO doesnt know the correct size at the start. so instead of passing the window size at the start tough renderer->FBO->Texture witch is pointless i utilize the already made function `framebuffer_size_callback`. After the [Renderer.cpp](src/graphics/rendering/renderer/Renderer.cpp) was emplaced (created [std::optional] ) the code calls `Window.notifyResize`. Mentioned Function gets the current size and calls the framebuffer callback:
 ``` cpp
 void Window::notifyResize() const {
     int w,h;
