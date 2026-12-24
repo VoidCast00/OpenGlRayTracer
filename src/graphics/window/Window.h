@@ -13,18 +13,17 @@
 class Window:non_copyable
 {
 public:
-     std::function<void(int,int)> resizeFBO_texture;
-     GLsizei HEIGHT;
-     GLsizei WIDTH;
-     double cameraPosX = 0;
-     double cameraPosY = 0;
-     GLFWwindow* window{};
-     Window(int h, int w, std::function<void(int,int)> resizeFunction);
+     Window(int w, int h, std::function<void(int,int)> resizeFunction);
      ~Window();
+     std::function<void(int,int)> resizeFBO_texture{};
+     GLFWwindow* window{};
      void processInput(const Shader* shader);
      void notifyResize() const;
 
-     
+     GLsizei HEIGHT{};
+     GLsizei WIDTH{};
+     double cameraPosX{};
+     double cameraPosY{};
 private:
      void static framebuffer_size_callback (GLFWwindow *window, int   width, int  height); // needs to  be static bc glfw will complain
      void static glfwErrorCallback(int error, const char* description);

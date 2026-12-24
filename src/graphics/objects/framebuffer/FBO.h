@@ -20,7 +20,7 @@ public:
     ~FBO();
 
     void resize( int width,int height);
-    void generateTexture(int width, int height) const;
+    void generateTexture() const;
     void Bind() const;
     GLuint getTextureID();
     void Unbind() const;

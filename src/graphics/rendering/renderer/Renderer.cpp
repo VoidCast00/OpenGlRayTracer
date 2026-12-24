@@ -51,7 +51,7 @@ Renderer::Renderer():
     vao.addAttrib(2,0,2, GL_FLOAT, offsetof(Vertex, u));
 
 
-    fbo.generateTexture(800,600);
+    fbo.generateTexture();
 };
 Renderer::~Renderer()
 {

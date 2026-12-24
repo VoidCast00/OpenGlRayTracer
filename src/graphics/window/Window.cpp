@@ -16,9 +16,9 @@ static void APIENTRY debugCallback(GLenum, GLenum, GLuint id, GLenum severity,
 
 
 Window::Window(GLsizei w, GLsizei h, std::function<void(int,int)> resizeFunction) :
+    resizeFBO_texture(std::move(resizeFunction)),  //std::move prevents from storing the variable "resizeFunction" takes it over and resets it
     HEIGHT(h),
-    WIDTH(w),
-    resizeFBO_texture(std::move(resizeFunction))  //std::move prevents from storing the variable "resizeFunction" takes it over and resets it
+    WIDTH(w)
 {
     glfwSetErrorCallback(glfwErrorCallback); // set a error callback for handling errors
     if (!glfwInit()) //chek for correct initialization

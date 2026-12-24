@@ -42,6 +42,7 @@ add_executable(${PROJECT_NAME}
         include/glad/src/glad.c
         ${SHADER_OUTPUT_FILE}
 )
+set_source_files_properties(include/glad/src/glad.c PROPERTIES COMPILE_OPTIONS "-w")
 target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic)
 
 add_dependencies(${PROJECT_NAME} generate_shaders)
