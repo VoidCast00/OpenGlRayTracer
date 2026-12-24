@@ -15,7 +15,7 @@ public:
     void use() const;
 
     template<typename  T>
-    void setData(const std::string& varName, T& data)const;
+    void setData(const std::string& varName, const T& data)const;
 
 
 
@@ -29,6 +29,25 @@ private:
     static void CheckCompileErrors(unsigned int shader, const std::string& type);
 };
 
+template<typename  T>
+void Shader::setData(const std::string &varName,const T &data)const
+{
+    if constexpr (std::is_same_v<T , bool>) {
+        glUniform1i(glGetUniformLocation(ID, varName.c_str()), static_cast<int>(data));
+    }
+    else if constexpr (std::is_same_v<T, float>) {
+        glUniform1f(glGetUniformLocation(ID, varName.c_str()), data);
+    }
+    else if constexpr (std::is_same_v<T, int>) {
+        glUniform1i(glGetUniformLocation(ID, varName.c_str()), data);
+    }
+    else if constexpr (std::is_same_v<T ,  double>) {
+        glUniform1d(glGetUniformLocation(ID, varName.c_str()), data);
+    }
+    else {
+        static_assert(sizeof(T) == 0, "Unsupported type");
+    }
+}
 
 
 

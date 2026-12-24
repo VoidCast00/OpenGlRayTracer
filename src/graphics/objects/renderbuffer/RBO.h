@@ -15,10 +15,7 @@ class RBO: GLObject
 public:
     RBO();
     ~RBO();
-    void init();
 
-    void Bind() const;
-    void Unbind() const;
 };
 
 

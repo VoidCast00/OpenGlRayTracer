@@ -80,20 +80,5 @@ void Shader::CheckCompileErrors(unsigned int shader, const std::string& type) {
 
 
 
-template<typename  T>
-void Shader::setData(const std::string &varName, T &data)const
-{
-    if constexpr (std::is_same_v<T , bool>) {
-        glUniform1i(glGetUniformLocation(ID, varName.c_str()), static_cast<int>(data));
-    }
-    else if constexpr (std::is_same_v<T, float>) {
-    glUniform1f(glGetUniformLocation(ID, varName.c_str()), data);
-    }
-    else if constexpr (std::is_same_v<T, int>) {
-        glUniform1i(glGetUniformLocation(ID, varName.c_str()), data);
-    }
-    else if constexpr (std::is_same_v<T ,  double>) {
-        glUniform1d(glGetUniformLocation(ID, varName.c_str()), data);
-    }
-}
+
 

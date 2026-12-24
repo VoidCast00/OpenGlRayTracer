@@ -1,6 +1,20 @@
 #include "graphics/window/Window.h"
 #include <iostream>
 
+
+
+static void APIENTRY debugCallback(GLenum, GLenum, GLuint id, GLenum severity,
+                                   GLsizei, const GLchar* message, const void*)
+{
+    if (severity == GL_DEBUG_SEVERITY_NOTIFICATION) {return};
+    const char* level = { };
+    if (severity == GL_DEBUG_SEVERITY_HIGH){level = "High!!";}
+    else if (severity == GL_DEBUG_SEVERITY_MEDIUM){level = "Medium";}
+    else if (severity == GL_DEBUG_SEVERITY_LOW){level = "Low";}
+    std::cerr << "[GL " << level << "] (" << id << ") " << message << '\n';
+}
+
+
 Window::Window(GLsizei w, GLsizei h, std::function<void(int,int)> resizeFunction) :
     HEIGHT(h),
     WIDTH(w),
