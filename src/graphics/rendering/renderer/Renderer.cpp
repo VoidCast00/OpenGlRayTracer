@@ -8,10 +8,6 @@ Renderer::Renderer():
     ebo(drawType)
 {
 
-    //generate all of the buffers
-    //===========================//
-    screenVAO.init();
-    vao.init();
 
 
 
