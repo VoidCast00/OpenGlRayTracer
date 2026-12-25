@@ -4,7 +4,7 @@
 > This repo contains no  AI-generated code, and it never will. AI tools may only be used for code review and learning.
 > #### Exception:
 > * [generated_shaders.h](src/graphics/rendering/shader/generated_shaders.h)
-> * Hard Debugging.as
+> * Hard Debugging (nothing so far)
 
 - a project to learn newer OpenGl functions like DSA (direct state access)
 - Learning new ways to manage RAII
