@@ -35,7 +35,7 @@ Window::Window(GLsizei w, GLsizei h, std::function<void(int,int)> resizeFunction
     window = glfwCreateWindow(WIDTH, HEIGHT, "OpenGlRayTracer", nullptr, nullptr);
     if (window == nullptr) // chek for correct window creation
     {
-        throw std::runtime_error("failed to init glfw");
+        throw std::runtime_error("failed to create a window");
     }
     glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE);
 
@@ -63,7 +63,7 @@ Window::~Window(){
 
 
 void Window::glfwErrorCallback(const int error, const char* description) {
-    std::printf("Error %d: %s\n", error, description);
+    std::printf("Error %d: %s\n", error, description); 
 }
 
 void Window::framebuffer_size_callback( GLFWwindow *window,  int width,  int height)

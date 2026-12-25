@@ -19,7 +19,6 @@ public:
 	void attachElementBuffer(const GLuint& eboID) const;
 	void addAttrib(GLuint location, GLuint slot, GLint count, GLenum type, GLuint offset) const;
 	void Bind() const;
-	void Unbind() const;
 };
 
 #endif

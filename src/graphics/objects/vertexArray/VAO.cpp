@@ -3,10 +3,7 @@
 
 VAO::VAO() {
 	glCreateVertexArrays(1, &ID);
-
 };
-
-
 
 
 
@@ -25,11 +22,11 @@ void VAO::addAttrib(GLuint location, GLuint slot, GLint count, GLenum type, GLui
 	glVertexArrayAttribFormat(ID, location, count, type, GL_FALSE, offset);
 	glVertexArrayAttribBinding(ID, location, slot);
 }
-
 void VAO::Bind() const
 {
 	glBindVertexArray(ID);
 }
+
 
 VAO::~VAO()
 {
