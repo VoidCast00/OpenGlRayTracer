@@ -8,7 +8,6 @@
 #include "graphics/ImageLoader/ImageObject.h"
 #include <optional>
 
-
 int main(){
     float deltaTime = 0;
     float lastTime = 0;

@@ -11,6 +11,9 @@ file(GLOB_RECURSE SRC_FILES CONFIGURE_DEPENDS "src/*.cpp" "src/*.c")
 find_package(OpenGL REQUIRED)
 find_package(glfw3 3.3 REQUIRED)
 
+include(FetchContent)
+
+
 # ---- Generate embedded shader header ----
 set(SHADER_OUTPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/graphics/rendering/shader")
 set(SHADER_OUTPUT_FILE "${SHADER_OUTPUT_DIR}/generated_shaders.h")
@@ -35,6 +38,14 @@ add_custom_command(
         VERBATIM
 )
 
+# Download GLM automatically
+FetchContent_Declare(
+        glm
+        GIT_REPOSITORY https://github.com/g-truc/glm.git
+        GIT_TAG        1.0.1 # Use the latest stable release tag
+)
+FetchContent_MakeAvailable(glm)
+
 add_custom_target(generate_shaders DEPENDS ${SHADER_OUTPUT_FILE})
 
 add_executable(${PROJECT_NAME}
@@ -55,7 +66,9 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
+        glm::glm
         OpenGL::GL
         glfw
         ${CMAKE_DL_LIBS}
 )
+
