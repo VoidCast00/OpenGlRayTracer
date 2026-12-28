@@ -5,7 +5,6 @@
 #include "node.h"
 
 #include <iostream>
-#include <oneapi/tbb/partitioner.h>
 
 
 Node::Node(std::string _name):
