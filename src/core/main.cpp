@@ -1,5 +1,4 @@
 #include "graphics/rendering/shader/shader.h"
-#include <iostream>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include "graphics/window/Window.h"
@@ -7,6 +6,8 @@
 #include "graphics/rendering/renderer/Renderer.h"
 #include "graphics/ImageLoader/ImageObject.h"
 #include <optional>
+#include "scene/node.h"
+#include <algorithm>
 
 int main(){
     float deltaTime = 0;
@@ -31,6 +32,20 @@ int main(){
     }catch (const std::runtime_error& error) {
         std::cerr << error.what() << std::endl;
         return -1;
+    }
+
+    const auto rootNode = std::make_unique<Node>("main");
+    std::array<std::unique_ptr<Node>, 3> children = {std::make_unique<Node>("child1"),std::make_unique<Node>("child3"), std::make_unique<Node>("child3")};
+
+    for (int i = 0; i < 10; ++i) {
+        rootNode->addChild(std::make_unique<Node>("child_" + std::to_string(i)));
+    }
+    auto node = rootNode->findChildAsType<Node>("child_5");
+    node->kill();
+
+    for (const auto &_child : rootNode->getChildren() ) {
+        std::cout << _child->getName() << '\n';
+        //std::print("{}",_child->getName()); // FOR SOME FUCKING UNKNOWN REASON CLION SHOW THERE IS AN ERROR BUT EVERYTHING COMPILES CLEANLY
     }
 
 

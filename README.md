@@ -6,13 +6,22 @@
 > * [generated_shaders.h](src/graphics/rendering/shader/generated_shaders.h)
 > * Hard Debugging (nothing so far)
 
-- a project to learn newer OpenGl functions like DSA (direct state access)
+
+## Current Progress:
+- ### New structure to store game objects:
+   * I will be using the same structure as Godot or unreal or Unity.
+   * How it will look like: 
+     * each Objecy will have vector of unique_ptr (so noone else can own the object that also ensures when the object gets deleted so the children do) and one  normal or weak pointer to the parent
+     * evry object will inheret for some pre-written Nodes: Node -> Node3D -> Camera3D 
+                                                             |   -> Node2D 
+     * object can be "observed" by an simple pointer called observer that doesnt own the object it can just reach.It can change it, get  values, run function but ist the owner.   
 - Learning new ways to manage RAII
-- **Right now i am focused on updating from old Opengl 3.3 to OpenGl 4.5**
+
 
 ## todo:
+- `Done` 98% alsmot evry old OpenGl call has been updated
 - `Done` Remove Two-Phase initialization
-- `Done` switch to using **Uniqe Pointer** or **Optional** 
+- `Done` switch to using  **Optional** 
 - `Done` FBO texture resize function is now passed inside the window resize callback 
 - `Done` Write the texture resize function => its immutable storage so it needs to be deleted first and aster that new texture created  with correct size
 - `Done` instead of 4 overloaded functions to send data inside [shader.cpp](src/graphics/rendering/shader/shader.cpp) i created one function with a template and static compile-time type chek 
@@ -20,13 +29,20 @@
 
 
 ## - to learn:
- * std::string_view
+ * `Done` (almost) 
+```
+std::weak_ptr<>
+std::shared_ptr<>
+std::unique_ptr<> -- std::make_unique
+```
+ * `Done` std::string_view
  * struct Extent{uint32_t width, height;}
  * std::expected
  * std explicit
  * std::bit_cast
  * `if (consteval){...}`
  * concept - constrains on templates 
+ * contracts
 
 
 ### Stack (inline):
