@@ -50,7 +50,7 @@ private:
     bool dying = false;
     std::string name{};
     Node* parent = nullptr;
-    void setParent(Node* node);
+    void setParent(Node* node) noexcept;
 
     std::vector<std::unique_ptr<Node>> children{};
 };

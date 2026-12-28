@@ -5,16 +5,18 @@
 #ifndef OPENGLRAYTRACER_NODE_3D_H
 #define OPENGLRAYTRACER_NODE_3D_H
 
-// #include "scene/node.h"
-//
-// class node_3d : public Node
-// {
-// public:
-//     glm::vec3 scale{};
-//
-// private:
-//     glm::vec3 position {};
-// };
+#include "glm/vec3.hpp"
+#include "scene/node.h"
+
+class node_3d : public Node
+{
+public:
+    using Node::Node; // constructors arent usable through a derived class by default
+    glm::vec3 scale{};
+    glm::vec3 position {};
+
+private:
+};
 
 
 #endif //OPENGLRAYTRACER_NODE_3D_H

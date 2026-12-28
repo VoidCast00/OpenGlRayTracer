@@ -7,19 +7,22 @@
 > * Hard Debugging (nothing so far)
 
 
-## Current Progress:
+## Current Progress
+  * Kill , Add Child, Find, are working tested in main ->  **kill is unsafe** in update  loop. next i will implement the recursive update function and queue kill also why the fuck is queue written like that why cant it be just "que" ?
+
+## Next
 - ### New structure to store game objects:
    * I will be using the same structure as Godot or unreal or Unity.
    * How it will look like: 
-     * each Objecy will have vector of unique_ptr (so noone else can own the object that also ensures when the object gets deleted so the children do) and one  normal or weak pointer to the parent
-     * evry object will inheret for some pre-written Nodes: Node -> Node3D -> Camera3D 
+     * each Object will have vector of unique_ptr (so noone else can own the object that also ensures when the object gets deleted so the children do) and one  normal or weak pointer to the parent
+     * evry object will inherit for some pre-written Nodes: Node -> Node3D -> Camera3D 
                                                              |   -> Node2D 
      * object can be "observed" by an simple pointer called observer that doesnt own the object it can just reach.It can change it, get  values, run function but ist the owner.   
 - Learning new ways to manage RAII
 
 
 ## todo:
-- `Done` 98% alsmot evry old OpenGl call has been updated
+- `Done` 98% almost evry old OpenGl call has been updated
 - `Done` Remove Two-Phase initialization
 - `Done` switch to using  **Optional** 
 - `Done` FBO texture resize function is now passed inside the window resize callback 
@@ -29,6 +32,7 @@
 
 
 ## - to learn:
+ * std::ranges::find in ``<algorithms>``
  * `Done` (almost) 
 ```
 std::weak_ptr<>

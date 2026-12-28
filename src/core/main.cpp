@@ -17,7 +17,6 @@ int main(){
     std::optional <Shader> screenShader;
     std::optional <Renderer> renderer;
     std::optional<ImageObject> texture;
-    //@todo move image loader into optional
     try{
         window.emplace(800,800, [&renderer](int w, int h) {
             if( renderer) { renderer->fbo.resize(w,h); }

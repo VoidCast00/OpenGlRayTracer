@@ -19,7 +19,7 @@ Node::~Node() =default;
 
 
 
-void Node::setParent(Node *node) {
+void Node::setParent(Node *node) noexcept {
     if (node != nullptr) {
         parent = node;
     }
