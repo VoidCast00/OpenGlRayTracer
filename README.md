@@ -8,21 +8,35 @@
 
 
 ## Current Progress
-  * Kill , Add Child, Find, are working tested in main ->  **kill is unsafe** in update  loop. next i will implement the recursive update function and queue kill also why the fuck is queue written like that why cant it be just "que" ?
-  * **IMPORTANT**: decision -> store it as pointer so evry same mesh resource shares the mesh or copy it so it really owns it ?
+- learning rendering server. No code yet.
+
+## Scene Graph (current state)
+- nodes implemented: `Node` -> `Node3D` -> `Camera3D`, `MeshInstance`, `Viewport`
+- `Node` owns children as `std::vector<std::unique_ptr<Node>>`, holds weak/raw parent pointer `std::weak_ptr`
+- `addChild<T>` -> ahm pretty self explanatory right (t = type of the node)
+-  Recursive `update` loop works. `kill` is private only `queue_free` is safe inside `update`.
+- Testing in [main.cpp](src/core/main.cpp) if interested how it works. 
+- **IMPORTANT**: decision -> store it as pointer so every same mesh resource shares the mesh or copy it so it really owns it ?
+
+## Renderer
+- `Camera3D` + `Viewport` produce the MVP matrices. (Model * view * Projection = MVP) 
+- Current draw path: per object upload model, then GL draw with its vertices/indices
+- **Next:** move GL state out of the scene tree into a RenderingServer -> nodes hold an `RID`, the server does the rendering trough OpwnGl. Singleton Needed here but not sure hot to do it yet
+
 ## Next
 - ### New structure to store game objects:
    * I will be using the same structure as Godot or unreal or Unity.
    * How it will look like: 
      * each Object will have vector of unique_ptr (so noone else can own the object that also ensures when the object gets deleted so the children do) and one  normal or weak pointer to the parent
-     * evry object will inherit for some pre-written Nodes: Node -> Node3D -> Camera3D 
+     * every object will inherit for some pre-written Nodes: Node -> Node3D -> Camera3D 
                                                              |   -> Node2D 
      * object can be "observed" by an simple pointer called observer that doesnt own the object it can just reach.It can change it, get  values, run function but ist the owner.   
 - Learning new ways to manage RAII
 
 
 ## todo:
-- `Done` 98% almost evry old OpenGl call has been updated
+- `Done` queueKill replaced Kill. Now its only private also why the fuck is queue written like that why cant it be just "que" ?
+- `Done` 98% almost every old OpenGl call has been updated
 - `Done` Remove Two-Phase initialization
 - `Done` switch to using  **Optional** 
 - `Done` FBO texture resize function is now passed inside the window resize callback 
@@ -45,7 +59,7 @@ std::unique_ptr<> -- std::make_unique
  * std explicit
  * std::bit_cast
  * `if (consteval){...}`
- * concept - constrains on templates 
+ * concept - constrains on templates ``std::derived_from<Node>`` 
  * contracts
 
 

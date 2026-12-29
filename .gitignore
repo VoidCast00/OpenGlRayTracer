@@ -31,7 +31,7 @@
 *.out
 *.app
 
-# CLion / JetBrains IDEs
+# CLion
 .idea/
 cmake-build-*/
 
@@ -47,10 +47,11 @@ compile_commands.json
 CTestTestfile.cmake
 _deps/
 
-# OS generated files
+# OS
 .DS_Store
 .DS_Store?
 ._*
+.*
 .Spotlight-V100
 .Trashes
 ehthumbs.db
@@ -60,5 +61,3 @@ Thumbs.db
 # debug
 generated_shaders.h.debug
 
-.claude/settings.local.json
-.claude
