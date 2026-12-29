@@ -26,13 +26,12 @@ void Node::setParent(Node *node) noexcept {
 
 
 void Node::queueKill() noexcept{
-    //outside update loop handles  the actually killing
     dying = true;
 }
 
 [[nodiscard]] bool Node::is_dying() const noexcept { return dying; }
 
-[[deprecated("use queueKill for safer killing")]] void Node::kill(){
+void Node::kill(){
     // WARNING:  THIS FUNCTION IS UNSAFE in update  loop bc it directly modifies the vector witch means it can crash on it when  iterating over it. use queue_kill instead when  updating
     if (parent == nullptr) {
         throw std::runtime_error("the object has no parent something is very wrong or the object is root");
@@ -43,7 +42,7 @@ void Node::queueKill() noexcept{
     if (iterator == parent->children.end()) {
         throw std::runtime_error("you just created a whole paradox: the child has a parent but the parent doesnt own the child nice work buddy");
     }
-    parent->children.erase(iterator); // also runs the deconstructor for me
+    parent->children.erase(iterator); // the vector runs the deconstructor for me
 }
 
 Node *Node::findChild(const std::string_view _name) {

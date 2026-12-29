@@ -60,21 +60,30 @@ private:
 
     virtual void onUpdate(float delta)
     {
-        std::cout << "updated: " << name << std::endl;
+        if (parent == nullptr){return;}
+        std::cout << "updated: " << name << " Parent: " << parent->getName()<< std::endl;
     }
 
     void updateRecursive(float delta)
     {
         onUpdate(delta);
+        if (children.empty()){return;}
+        std::vector<Node*> dyingChildren{};
+        //dyingChildren.reserve(children.size()); //this can optimize but hurt at the same time. Not  sure
         for (const auto& child : children)
         {
             child->updateRecursive(delta);
+            if (child->is_dying())
+            {
+                dyingChildren.push_back(child.get());
+            }
         }
-        if (dying)
+        if (dyingChildren.empty()){return;}
+        for (auto& _child : dyingChildren)
         {
-            //kill();
+            std::cout << "==killing:" << _child->name << std::endl;
+            _child->kill();
         }
-
     }
     bool dying = false;
     std::string name{};

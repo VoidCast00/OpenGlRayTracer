@@ -42,11 +42,21 @@ int main(){
     const auto rootNode = std::make_unique<Node>("main");
 
     for (int i = 0; i < 10; ++i) {
-        rootNode->addChild(std::make_unique<Node>("child_" + std::to_string(i)));
+        Node& middleChild = rootNode->addChild(std::make_unique<Node>("MiddleChild_"+ std::to_string(i)));
+        for (int x = 0; x < 3; ++x)
+        {
+            middleChild.addChild(std::make_unique<Node3D>("3D_" + std::to_string(x)));
+
+        }
     }
-    auto node = rootNode->findChildAsType<Node>("child_5");
-    if(node != nullptr) {
-        node->queueKill();
+    if(Node* Middle = rootNode->findChildAsType<Node>("MiddleChild_8");  Middle != nullptr) {
+        std::cout << "found " << Middle->getName() << std::endl;
+        Node* child = Middle->findChild("3D_0");
+        if (child != nullptr)
+        {
+            std::cout << "YAYYY" << std::endl;
+            child->queueKill();
+        }
 
     }
     rootNode->update(0.1);
@@ -60,7 +70,7 @@ int main(){
     MeshInstance& mesh = rootNode->addChild(std::make_unique<MeshInstance>("mesh"));
     viewport.setCamera(&camera);
     viewport.uploadProjectionToShader();
-    viewport.uploadview();c
+    viewport.uploadview();
 
 
 
