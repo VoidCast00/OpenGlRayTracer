@@ -8,6 +8,7 @@
 #include <span>
 #include <vector>
 #include <string>
+#include <iostream>
 class Node
 {
 public:
@@ -39,14 +40,42 @@ public:
 
 
     void queueKill() noexcept;
-    void kill();
 
     [[nodiscard]] bool is_dying() const noexcept;
     [[nodiscard]] std::string_view getName() const { return static_cast<std::string_view>(name);}
     [[nodiscard]] std::span<const std::unique_ptr<Node>> getChildren() const {return children;}
 
+    void update(float delta)
+    {
+        if (parent != nullptr)
+        {
+            throw std::runtime_error("you cant update on a random ahh node. only the root");
+;       }
+        updateRecursive(delta);
+    }
 
 private:
+    void kill();
+
+
+    virtual void onUpdate(float delta)
+    {
+        std::cout << "updated: " << name << std::endl;
+    }
+
+    void updateRecursive(float delta)
+    {
+        onUpdate(delta);
+        for (const auto& child : children)
+        {
+            child->updateRecursive(delta);
+        }
+        if (dying)
+        {
+            //kill();
+        }
+
+    }
     bool dying = false;
     std::string name{};
     Node* parent = nullptr;

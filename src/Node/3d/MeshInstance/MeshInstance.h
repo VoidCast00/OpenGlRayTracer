@@ -8,9 +8,6 @@
 #include "Data/MeshResource.h"
 #include "glm/glm.hpp"
 #include <glm/gtc/matrix_transform.hpp>
-
-#include "../../../../cmake-build-release/_deps/glm-src/glm/gtc/quaternion.hpp"
-#include "../../../../cmake-build-release/_deps/glm-src/glm/gtx/quaternion.hpp"
 #include "Node/3d/node_3d.h"
 
 
@@ -19,7 +16,7 @@ class MeshInstance : public Node3D
 public:
     // IMPORTANT: decision -> store it as pointer so evry same mesh resource shares the mesh or copy it so it really owns it ?
     explicit MeshInstance(std::string _name):
-        Node3D(_name),{};
+        Node3D(_name){};
 
     glm::mat4 getModel()
     {

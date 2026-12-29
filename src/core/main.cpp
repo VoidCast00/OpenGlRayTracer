@@ -15,6 +15,7 @@
 int main(){
     float deltaTime = 0;
     float lastTime = 0;
+    float time = 0;
     std::optional<Window> window;
     std::optional<Shader> shader;
     std::optional <Shader> screenShader;
@@ -45,9 +46,10 @@ int main(){
     }
     auto node = rootNode->findChildAsType<Node>("child_5");
     if(node != nullptr) {
-        node->kill();
+        node->queueKill();
 
     }
+    rootNode->update(0.1);
 
 
     //keep the viewport so i can work with it
@@ -55,18 +57,14 @@ int main(){
     shader->use();
     Viewport& viewport = rootNode->addChild(std::make_unique<Viewport>("viewport", &shader.value(), window->HEIGHT, window->WIDTH));
     Camera3D& camera = rootNode->addChild(std::make_unique<Camera3D>("camera"));
-    // Camera3D& camera2 = rootNode->addChild(std::make_unique<Node3D>("camera as a node")); compile  error
+    MeshInstance& mesh = rootNode->addChild(std::make_unique<MeshInstance>("mesh"));
     viewport.setCamera(&camera);
     viewport.uploadProjectionToShader();
-    viewport.uploadview();
+    viewport.uploadview();c
 
 
 
 
-    for (const auto &_child : rootNode->getChildren() ) {
-        std::cout << _child->getName() << '\n';
-        //std::print("{}",_child->getName()); // FOR SOME FUCKING UNKNOWN REASON CLION SHOW THERE IS AN ERROR BUT EVERYTHING COMPILES CLEANLY
-    }
     //  ====================================================
 
 
@@ -87,6 +85,7 @@ int main(){
         const auto currentFrame = static_cast<float>(glfwGetTime());
         deltaTime = currentFrame - lastTime;
         lastTime = currentFrame;
+        time += deltaTime;
         //proces input
         //============//
         window->processInput(&shader.value());
@@ -102,9 +101,9 @@ int main(){
             shader->use();
 
             // calculate the model matrix for each object and pass it to shader before drawing
-            glm::mat4 model = glm::mat4(1.0f);
-            model = glm::translate(model, glm::vec3( 0.0f,  0.0f,  0.0f));
-            viewport.uploadModel(model);
+            const float s = 1.0f + 0.1f * std::sin(time * 0.5f * glm::two_pi<float>());
+            mesh.scale = glm::vec3{s};
+            viewport.uploadModel(mesh.getModel());
 
             texture->bind();
             renderer->DrawElements();

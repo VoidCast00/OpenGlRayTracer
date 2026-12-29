@@ -4,7 +4,6 @@
 
 #include "node.h"
 
-#include <iostream>
 
 
 Node::Node(std::string _name):
