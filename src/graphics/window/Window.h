@@ -25,7 +25,7 @@ public:
      double cameraPosX{};
      double cameraPosY{};
 private:
-     void static framebuffer_size_callback (GLFWwindow *window, int   width, int  height); // needs to  be static bc glfw will complain
+     void static framebuffer_size_callback (GLFWwindow *window, int   width, int  height); // needs to  be static else glfw will complain bc GLFW IS A C LIBRAY  FOR SOME KNOWN REASON
      void static glfwErrorCallback(int error, const char* description);
 
 };

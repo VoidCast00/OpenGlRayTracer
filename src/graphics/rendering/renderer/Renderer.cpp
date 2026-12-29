@@ -62,11 +62,9 @@ void Renderer::allocateMem( size_t sizeV, size_t sizeI)
     indices.reserve(sizeI + indices.size());
 }
 
-void Renderer::DrawElements() const
-{
+void Renderer::DrawElements() const {
     vao.Bind();
     glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(indices.size()), GL_UNSIGNED_INT, nullptr);
 }
-
 
 

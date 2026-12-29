@@ -12,6 +12,7 @@ static void APIENTRY debugCallback(GLenum, GLenum, GLuint id, GLenum severity,
     else if (severity == GL_DEBUG_SEVERITY_MEDIUM){level = "Medium";}
     else if (severity == GL_DEBUG_SEVERITY_LOW){level = "Low";}
     std::cerr << "[GL " << level << "] (" << id << ") " << message << '\n';
+    throw std::runtime_error("temp err");
 }
 
 
