@@ -6,9 +6,9 @@
 #define OPENGLRAYTRACER_NODE_3D_H
 
 #include "glm/vec3.hpp"
-#include "scene/node.h"
+#include "Node/node.h"
 
-class node_3d : public Node
+class Node3D : public Node
 {
 public:
     using Node::Node; // constructors arent usable through a derived class by default

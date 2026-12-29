@@ -6,9 +6,9 @@
 #include "graphics/rendering/renderer/Renderer.h"
 #include "graphics/ImageLoader/ImageObject.h"
 #include <optional>
-#include "scene/node.h"
+#include "Node/node.h"
 #include <algorithm>
-
+#include "Node/Viewport/Viewport.h"
 int main(){
     float deltaTime = 0;
     float lastTime = 0;
@@ -33,19 +33,37 @@ int main(){
         return -1;
     }
 
+
+    //  TESTING ====================================================
     const auto rootNode = std::make_unique<Node>("main");
-    std::array<std::unique_ptr<Node>, 3> children = {std::make_unique<Node>("child1"),std::make_unique<Node>("child3"), std::make_unique<Node>("child3")};
 
     for (int i = 0; i < 10; ++i) {
         rootNode->addChild(std::make_unique<Node>("child_" + std::to_string(i)));
     }
     auto node = rootNode->findChildAsType<Node>("child_5");
-    node->kill();
+    if(node != nullptr) {
+        node->kill();
+
+    }
 
     for (const auto &_child : rootNode->getChildren() ) {
         std::cout << _child->getName() << '\n';
         //std::print("{}",_child->getName()); // FOR SOME FUCKING UNKNOWN REASON CLION SHOW THERE IS AN ERROR BUT EVERYTHING COMPILES CLEANLY
     }
+    //keep the viewport so i can work with it
+
+    shader->use();
+    Viewport& viewport = rootNode->addChild(std::make_unique<Viewport>("viewport", &shader.value(), window->HEIGHT, window->WIDTH));
+    Camera3D& camera = rootNode->addChild(std::make_unique<Camera3D>("camera"));
+    viewport.setCamera(&camera);
+    viewport.uploadProjectionToShader();
+    viewport.uploadview();
+
+
+
+    //  ====================================================
+
+
 
 
     screenShader->use();
@@ -75,8 +93,13 @@ int main(){
 
             glClearColor(0.2f, 0.2333f, 0.3f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT);
-
             shader->use();
+
+            // calculate the model matrix for each object and pass it to shader before drawing
+            glm::mat4 model = glm::mat4(1.0f);
+            model = glm::translate(model, glm::vec3( 0.0f,  0.0f,  0.0f));
+            viewport.uploadModel(model);
+
             texture->bind();
             renderer->DrawElements();
         renderer->fbo.Unbind();
