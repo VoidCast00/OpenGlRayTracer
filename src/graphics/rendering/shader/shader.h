@@ -4,7 +4,9 @@
 #include <string>
 #include <glad/glad.h>
 #include "util/non_copyable.h"
-
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 class Shader : non_copyable{
 public:
@@ -15,7 +17,7 @@ public:
     void use() const;
 
     template<typename  T>
-    void setData(const std::string& varName, const T& data)const;
+    void setData(std::string_view varName, const T& data)const;
 
 
 
@@ -30,19 +32,22 @@ private:
 };
 
 template<typename  T>
-void Shader::setData(const std::string &varName,const T &data)const
+void Shader::setData(std::string_view varName,const T &data)const
 {
     if constexpr (std::is_same_v<T , bool>) {
-        glUniform1i(glGetUniformLocation(ID, varName.c_str()), static_cast<int>(data));
+        glUniform1i(glGetUniformLocation(ID, varName.data()), static_cast<int>(data));
     }
     else if constexpr (std::is_same_v<T, float>) {
-        glUniform1f(glGetUniformLocation(ID, varName.c_str()), data);
+        glUniform1f(glGetUniformLocation(ID, varName.data()), data);
     }
     else if constexpr (std::is_same_v<T, int>) {
-        glUniform1i(glGetUniformLocation(ID, varName.c_str()), data);
+        glUniform1i(glGetUniformLocation(ID, varName.data()), data);
     }
     else if constexpr (std::is_same_v<T ,  double>) {
-        glUniform1d(glGetUniformLocation(ID, varName.c_str()), data);
+        glUniform1d(glGetUniformLocation(ID, varName.data()), data);
+    }
+    else if constexpr(std::is_same_v<T, glm::mat4>) {
+        glUniformMatrix4fv(glGetUniformLocation(ID, varName.data()), 1, GL_FALSE, glm::value_ptr(data));
     }
     else {
         static_assert(sizeof(T) == 0, "Unsupported type");
