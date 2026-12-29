@@ -9,7 +9,7 @@
 
 ## Current Progress
   * Kill , Add Child, Find, are working tested in main ->  **kill is unsafe** in update  loop. next i will implement the recursive update function and queue kill also why the fuck is queue written like that why cant it be just "que" ?
-
+  * **IMPORTANT**: decision -> store it as pointer so evry same mesh resource shares the mesh or copy it so it really owns it ?
 ## Next
 - ### New structure to store game objects:
    * I will be using the same structure as Godot or unreal or Unity.

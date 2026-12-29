@@ -7,8 +7,11 @@
 #include "graphics/ImageLoader/ImageObject.h"
 #include <optional>
 #include "Node/node.h"
-#include <algorithm>
+#include "Node/3d/MeshInstance/MeshInstance.h"
 #include "Node/Viewport/Viewport.h"
+
+
+
 int main(){
     float deltaTime = 0;
     float lastTime = 0;
@@ -46,21 +49,24 @@ int main(){
 
     }
 
-    for (const auto &_child : rootNode->getChildren() ) {
-        std::cout << _child->getName() << '\n';
-        //std::print("{}",_child->getName()); // FOR SOME FUCKING UNKNOWN REASON CLION SHOW THERE IS AN ERROR BUT EVERYTHING COMPILES CLEANLY
-    }
+
     //keep the viewport so i can work with it
 
     shader->use();
     Viewport& viewport = rootNode->addChild(std::make_unique<Viewport>("viewport", &shader.value(), window->HEIGHT, window->WIDTH));
     Camera3D& camera = rootNode->addChild(std::make_unique<Camera3D>("camera"));
+    // Camera3D& camera2 = rootNode->addChild(std::make_unique<Node3D>("camera as a node")); compile  error
     viewport.setCamera(&camera);
     viewport.uploadProjectionToShader();
     viewport.uploadview();
 
 
 
+
+    for (const auto &_child : rootNode->getChildren() ) {
+        std::cout << _child->getName() << '\n';
+        //std::print("{}",_child->getName()); // FOR SOME FUCKING UNKNOWN REASON CLION SHOW THERE IS AN ERROR BUT EVERYTHING COMPILES CLEANLY
+    }
     //  ====================================================
 
 
