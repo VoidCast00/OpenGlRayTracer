@@ -39,6 +39,12 @@ public:
 
         WIDTH = w;
         HEIGHT = h;
+        projection = glm::perspective(glm::radians(45.0f), static_cast<float>(WIDTH) / static_cast<float>(HEIGHT), 0.1f, 100.0f);
+    }
+    void setWindowSize(unsigned int w, unsigned h)
+    {
+        WIDTH = w;
+        HEIGHT = h;
     }
 
     //@todo setter for everything;
@@ -74,8 +80,8 @@ public:
     }
 
 private:
-    static inline unsigned int WIDTH, HEIGHT = 0;
-    glm::mat4 projection = glm::perspective(glm::radians(45.0f), static_cast<float>(WIDTH) / static_cast<float>(HEIGHT), 0.1f, 100.0f);
+    static inline unsigned int WIDTH, HEIGHT = 800;
+    glm::mat4 projection;
     glm::mat4 view =glm::lookAt(glm::vec3(0.0f, 0.0f, 3.0f), // the right vector
                                 glm::vec3(0.0f, 0.0f, 0.0f), // the up vector
                                 glm::vec3(0.0f, 1.0f, 0.0f)); // direction vector
