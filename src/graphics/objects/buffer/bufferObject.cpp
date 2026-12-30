@@ -3,10 +3,10 @@
 #include <iostream>
 #include <GLFW/glfw3.h>
 
-bufferObject::bufferObject(GLenum type):
-    bufferType(type)
+bufferObject::bufferObject(std::span<const std::byte> data, GLenum type)
 {
     glCreateBuffers(1, &ID);
+    glNamedBufferData(ID, data.size_bytes(), data.data(), type);
 }
 
 bufferObject::~bufferObject()
@@ -14,7 +14,3 @@ bufferObject::~bufferObject()
     glDeleteBuffers(1, &ID);
 }
 
-void bufferObject::setBufferData(std::span<const std::byte> data) const
-{
-    glNamedBufferData(ID, data.size_bytes(), data.data(), bufferType);
-}

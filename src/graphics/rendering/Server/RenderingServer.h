@@ -21,12 +21,25 @@ struct Instance
 };
 
 
-struct Mesh
+class Mesh : public non_copyable
 {
+public:
     bufferObject vbo;
     bufferObject ebo;
     VAO vao;
     GLsizei indexCount;
+
+    Mesh(std::span<const Vertex> vertices, std::span<const GLuint> indices)
+        : vbo(std::as_bytes(vertices)),
+          ebo(std::as_bytes(indices)),
+          indexCount(static_cast<GLsizei>(indices.size()))
+    {
+        vao.attachVertexBuffer(0, vbo.getID(), sizeof(Vertex));
+        vao.attachElementBuffer(ebo.getID());
+        vao.addAttrib(0, 0, 3, GL_FLOAT, offsetof(Vertex, x));
+        vao.addAttrib(1, 0, 3, GL_FLOAT, offsetof(Vertex, r));
+        vao.addAttrib(2, 0, 2, GL_FLOAT, offsetof(Vertex, u));
+    }
 };
 
 class RenderingServer : public non_copyable
@@ -66,7 +79,6 @@ public:
 
     void instanceDeleteRID(RID rid)
     {
-        lastRID -= 1;
         instances.erase(rid);
     }
 
@@ -78,8 +90,19 @@ public:
         {
             shader->setData<glm::mat4>( "model", _instance.model);
             const Mesh& mesh = meshes.at(_instance.mesh);
-            renderer->DrawModel(); // where to store indicies and verticies ?
+
+            mesh.vao.Bind();
+            glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, nullptr);
         }
+    }
+
+    RID meshCreate(std::span<const Vertex> vertices, std::span<const GLuint> indicies) {
+        RID id = lastRID + 1;
+        Mesh m(vertices, indicies);
+
+        m.indexCount = indicies.size();
+        meshes.emplace(id, std::move(m));
+        return id;
     }
 
 private:

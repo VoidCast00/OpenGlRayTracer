@@ -15,10 +15,9 @@ public:
     static constexpr GLenum drawType = GL_STATIC_DRAW;
     Renderer();
     ~Renderer();
-    void allocateMem(size_t sizeV, size_t sizeI);
 
-    void DrawModel(VAO& vao, GLsizei indexCount) const;
-    
+    void DrawModel(const VAO& vao, GLsizei indexCount) ;
+
     ScreenVertex screenVertices[6] = {
     {-1.0f,  1.0f,  0.0f, 1.0f},
     {-1.0f, -1.0f,  0.0f, 0.0f},

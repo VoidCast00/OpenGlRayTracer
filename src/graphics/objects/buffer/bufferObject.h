@@ -10,16 +10,9 @@
 
 class bufferObject : public GLObject
 {
-private:
-    GLenum bufferType;
-protected:
-
 public:
-    void setBufferData(std::span<const std::byte> data) const;
-
-    explicit bufferObject(GLenum type); // avoids > bufferObject = ..data.. so no automatic conversion
+    explicit bufferObject(std::span<const std::byte> data, GLenum type = GL_STATIC_DRAW); // avoids > bufferObject = ..data.. so no automatic conversion
     ~bufferObject();
-
 };
 
 

@@ -8,22 +8,6 @@ Renderer::Renderer():
     ebo(drawType)
 {
 
-
-    vertices = {
-        // positions                          // colors           // texture coords
-        {0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f}, // top right
-        {0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f}, // bottom right
-        {-0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f}, // bottom left
-        {-0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f}  // top left
-    };
-    indices = {
-        0, 1, 3, // first triangle
-        1, 2, 3  // second triangle
-    };
-
-
-    allocateMem(100,200);
-
     static_assert(std::is_standard_layout_v<Vertex>); // a static compile-time chek that Vertex has simple predictable memory layout so offset can be used safely
     static_assert(std::is_trivially_copyable_v<Vertex>); //no idea
 
@@ -46,9 +30,10 @@ Renderer::Renderer():
 };
 
 
-void Renderer::DrawModel(VAO& vao, GLsizei indexCount) const {
-    vao.Bind();
-    glDrawElements(GL_TRIANGLES, indexCount, GL_UNSIGNED_INT, nullptr);
+Renderer::~Renderer() = default;
+
+void Renderer::DrawModel(const VAO& vao, GLsizei indexCount) {
+
 }
 
 
