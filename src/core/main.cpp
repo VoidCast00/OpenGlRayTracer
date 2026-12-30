@@ -9,7 +9,7 @@
 #include "Node/node.h"
 #include "Node/3d/MeshInstance/MeshInstance.h"
 #include "Node/Viewport/Viewport.h"
-
+#include "graphics/rendering/Server/RenderingServer.h"
 
 
 int main(){
@@ -21,6 +21,7 @@ int main(){
     std::optional <Shader> screenShader;
     std::optional <Renderer> renderer;
     std::optional<ImageObject> texture;
+    std::optional<RenderingServer> rendering_server;
     try{
         window.emplace(800,800, [&renderer](int w, int h) {
             if( renderer) { renderer->fbo.resize(w,h); }
@@ -31,7 +32,7 @@ int main(){
         window->notifyResize(); // resize the window so it calls the  frame buffer resize callback and  resizes the FBO texture into correct size
         texture.emplace(ASSETS_DIR "/textures/container.jpg");
         //@todo compile the image into bytes and store it in code
-
+        rendering_server.emplace(&shader.value(), window->WIDTH, window->HEIGHT );
     }catch (const std::runtime_error& error) {
         std::cerr << error.what() << std::endl;
         return -1;
@@ -49,6 +50,7 @@ int main(){
 
         }
     }
+
     if(Node* Middle = rootNode->findChildAsType<Node>("MiddleChild_8");  Middle != nullptr) {
         std::cout << "found " << Middle->getName() << std::endl;
         Node* child = Middle->findChild("3D_0");

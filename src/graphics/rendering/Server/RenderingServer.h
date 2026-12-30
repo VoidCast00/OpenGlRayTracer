@@ -24,13 +24,24 @@ struct Instance
 class RenderingServer : public non_copyable
 {
 public:
-    RenderingServer(){
-        //contract_assert(false);
-        if (singleton == nullptr) // @todo use contract asert
+    RenderingServer(Shader *_shader, unsigned int w, unsigned int h)
 
-        singleton = this;
+    {
+        //contract_assert(false);   // @todo use contract asert
+        if (singleton == nullptr)
+        {
+            singleton = this;
+        }
+        if (shader == nullptr)
+        {
+            shader = _shader;
+        }
 
+        WIDTH = w;
+        HEIGHT = h;
     }
+
+    //@todo setter for everything;
     static void setShader(Shader* _shader) noexcept
     {
         shader = _shader;
@@ -54,16 +65,20 @@ public:
 
     void draw(){
         shader->setData<glm::mat4>("projection", projection);
+        shader->setData<glm::mat4>("view", view);
 
-        for (const auto& [rid, inst] : instances)
+        for (const auto& [rid, _instance] : instances)
         {
-            shader->setData<glm::mat4>();
+            shader->setData<glm::mat4>( "model", _instance.model);
         }
     }
 
 private:
-    unsigned int WIDTH, HEIGHT;
+    static inline unsigned int WIDTH, HEIGHT = 0;
     glm::mat4 projection = glm::perspective(glm::radians(45.0f), static_cast<float>(WIDTH) / static_cast<float>(HEIGHT), 0.1f, 100.0f);
+    glm::mat4 view =glm::lookAt(glm::vec3(0.0f, 0.0f, 3.0f), // the right vector
+                                glm::vec3(0.0f, 0.0f, 0.0f), // the up vector
+                                glm::vec3(0.0f, 1.0f, 0.0f)); // direction vector
 
 
     std::unordered_map<RID, Instance> instances; // hash map for fast access;
