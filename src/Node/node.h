@@ -62,7 +62,9 @@ private:
     {
         if (parent == nullptr){return;}
         std::cout << "updated: " << name << " Parent: " << parent->getName()<< std::endl;
+        // {parent}
     }
+
 
     void updateRecursive(float delta)
     {
@@ -87,7 +89,7 @@ private:
     }
     bool dying = false;
     std::string name{};
-    Node* parent = nullptr;
+    Node* parent = nullptr; //@todo update to std::weak_pointer Q
     void setParent(Node* node) noexcept;
 
     std::vector<std::unique_ptr<Node>> children{};

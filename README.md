@@ -8,20 +8,7 @@
 
 
 ## Current Progress
-- learning rendering server. No code yet.
-
-## Scene Graph (current state)
-- nodes implemented: `Node` -> `Node3D` -> `Camera3D`, `MeshInstance`, `Viewport`
-- `Node` owns children as `std::vector<std::unique_ptr<Node>>`, holds weak/raw parent pointer `std::weak_ptr`
-- `addChild<T>` -> ahm pretty self explanatory right (t = type of the node)
--  Recursive `update` loop works. `kill` is private only `queue_free` is safe inside `update`.
-- Testing in [main.cpp](src/core/main.cpp) if interested how it works. 
-- **IMPORTANT**: decision -> store it as pointer so every same mesh resource shares the mesh or copy it so it really owns it ?
-
-## Renderer
-- `Camera3D` + `Viewport` produce the MVP matrices. (Model * view * Projection = MVP) 
-- Current draw path: per object upload model, then GL draw with its vertices/indices
-- **Next:** move GL state out of the scene tree into a RenderingServer -> nodes hold an `RID`, the server does the rendering trough OpwnGl. Singleton Needed here but not sure hot to do it yet
+  * **IMPORTANT**: decision -> store it as pointer so every same mesh resource shares the mesh or copy it so it really owns it ?
 
 ## Next
 - ### New structure to store game objects:
@@ -46,13 +33,15 @@
 
 
 ## - to learn:
+ * c++ 26 `contract_assert` 
  * std::ranges::find in ``<algorithms>``
  * `Done` (almost) 
 ```
 std::weak_ptr<>
 std::shared_ptr<>
 std::unique_ptr<> -- std::make_unique
-```
+``` 
+ * Implement main class `Engine` that holds everything;  
  * `Done` std::string_view
  * struct Extent{uint32_t width, height;}
  * std::expected

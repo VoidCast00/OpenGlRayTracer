@@ -52,5 +52,6 @@ Node *Node::findChild(const std::string_view _name) {
         return nullptr;
     }
     return iterator->get();
+
 }
 
