@@ -18,7 +18,7 @@ public:
     void allocateMem(size_t sizeV, size_t sizeI);
 
     void DrawModel(VAO& vao, GLsizei indexCount) const;
-    c
+    
     ScreenVertex screenVertices[6] = {
     {-1.0f,  1.0f,  0.0f, 1.0f},
     {-1.0f, -1.0f,  0.0f, 0.0f},
