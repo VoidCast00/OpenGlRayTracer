@@ -10,33 +10,31 @@
 #include "Node/3d/Camera/Camera3D.h" // this is dangerous
 #include  "graphics/rendering/shader/shader.h"
 #include "Node/node.h"
-
+#include "graphics/rendering/Server/RenderingServer.h"
 class Viewport : public Node{
 public:
-    Viewport(const std::string_view _name ,const  Shader* _shader,  unsigned int w,  unsigned int h ) : Node(_name.data()), WIDTH(w), HEIGHT(h), shaderRef(_shader)  {
-
-    };
+    Viewport(const std::string_view _name ,RenderingServer* _server,  unsigned int w,  unsigned int h ) :
+        Node(_name.data()),
+        WIDTH(w),
+        HEIGHT(h),
+        server(_server)    {};
 
     void setCamera(Camera3D* _camera)noexcept {
-        camera3Dref = _camera;
+        camera = _camera;
     }
 
-    void uploadProjectionToShader()const noexcept{
-        shaderRef->setData<glm::mat4>("projection", projection);
-    }
-
-    void uploadview() const noexcept {
-        shaderRef->setData<glm::mat4>("view", camera3Dref->getView());
-    }
-    void uploadModel(const glm::mat4 & model) const noexcept {
-        shaderRef->setData<glm::mat4>("model", model );
+    void draw()
+    {
+        // fix no need to calculate it each frame
+        projection = glm::perspective(glm::radians(45.0f), static_cast<float>(WIDTH) / static_cast<float>(HEIGHT), 0.1f, 100.0f);
+        server->draw(camera->getView(), projection);
     }
 
 private:
     unsigned int WIDTH, HEIGHT;
-    const Shader *shaderRef = {nullptr};
-    Camera3D* camera3Dref = {nullptr};
-    glm::mat4 projection = glm::perspective(glm::radians(45.0f), static_cast<float>(WIDTH) / static_cast<float>(HEIGHT), 0.1f, 100.0f);
+    Camera3D* camera {nullptr};
+    RenderingServer* server {nullptr};
+    glm::mat4 projection;
 };
 
 

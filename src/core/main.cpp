@@ -64,15 +64,12 @@ int main(){
     rootNode->update(0.1);
 
 
-    //keep the viewport so i can work with it
 
-    shader->use();
     Viewport& viewport = rootNode->addChild(std::make_unique<Viewport>("viewport", &shader.value(), window->HEIGHT, window->WIDTH));
     Camera3D& camera = rootNode->addChild(std::make_unique<Camera3D>("camera"));
     MeshInstance& mesh = rootNode->addChild(std::make_unique<MeshInstance>("mesh"));
     viewport.setCamera(&camera);
-    viewport.uploadProjectionToShader();
-    viewport.uploadview();
+
 
 
 
@@ -112,13 +109,10 @@ int main(){
             glClear(GL_COLOR_BUFFER_BIT);
             shader->use();
 
-            // calculate the model matrix for each object and pass it to shader before drawing
-            const float s = 1.0f + 0.1f * std::sin(time * 0.5f * glm::two_pi<float>());
-            mesh.scale = glm::vec3{s};
-            viewport.uploadModel(mesh.getModel());
 
             texture->bind();
-            renderer->DrawElements();
+            renderer->DrawModel();
+            viewport.draw();
         renderer->fbo.Unbind();
         //glDisable(GL_DEPTH_TEST); // future proofing for 3D
 

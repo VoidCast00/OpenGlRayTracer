@@ -17,9 +17,8 @@ public:
     ~Renderer();
     void allocateMem(size_t sizeV, size_t sizeI);
 
-    void DrawElements() const;
-    std::vector<Vertex> vertices{};
-    std::vector<GLuint> indices{};
+    void DrawModel(VAO& vao, GLsizei indexCount) const;
+    c
     ScreenVertex screenVertices[6] = {
     {-1.0f,  1.0f,  0.0f, 1.0f},
     {-1.0f, -1.0f,  0.0f, 0.0f},

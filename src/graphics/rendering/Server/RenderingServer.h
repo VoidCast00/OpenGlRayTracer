@@ -7,12 +7,11 @@
 #include "util/non_copyable.h"
 #include <iostream>
 #include  <vector>
-#include <cstdint>
+#include "graphics/rendering/renderer/Renderer.h"
 #include <unordered_map>
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include "graphics/rendering/shader/shader.h"
-
 using RID =  uint32_t;
 
 struct Instance
@@ -21,10 +20,19 @@ struct Instance
     glm::mat4 model {1.0f};
 };
 
+
+struct Mesh
+{
+    bufferObject vbo;
+    bufferObject ebo;
+    VAO vao;
+    GLsizei indexCount;
+};
+
 class RenderingServer : public non_copyable
 {
 public:
-    RenderingServer(Shader *_shader, unsigned int w, unsigned int h)
+    RenderingServer(Shader *_shader, Renderer* _renderer, unsigned int w, unsigned int h)
 
     {
         //contract_assert(false);   // @todo use contract asert
@@ -32,20 +40,13 @@ public:
         {
             singleton = this;
         }
-        if (shader == nullptr)
-        {
-            shader = _shader;
-        }
+        shader = _shader;
+        renderer = _renderer;
 
-        WIDTH = w;
-        HEIGHT = h;
-        projection = glm::perspective(glm::radians(45.0f), static_cast<float>(WIDTH) / static_cast<float>(HEIGHT), 0.1f, 100.0f);
-    }
-    void setWindowSize(unsigned int w, unsigned h)
-    {
-        WIDTH = w;
-        HEIGHT = h;
-    }
+
+
+}
+
 
     //@todo setter for everything;
     static void setShader(Shader* _shader) noexcept
@@ -69,27 +70,26 @@ public:
         instances.erase(rid);
     }
 
-    void draw(){
+    void draw(glm::mat4 view, glm::mat4 projection){
         shader->setData<glm::mat4>("projection", projection);
         shader->setData<glm::mat4>("view", view);
 
-        for (const auto& [rid, _instance] : instances)
+        for (const auto& [rid, _instance] : instances) // switch to std::views::values
         {
             shader->setData<glm::mat4>( "model", _instance.model);
+            const Mesh& mesh = meshes.at(_instance.mesh);
+            renderer->DrawModel(); // where to store indicies and verticies ?
         }
     }
 
 private:
-    static inline unsigned int WIDTH, HEIGHT = 800;
-    glm::mat4 projection;
-    glm::mat4 view =glm::lookAt(glm::vec3(0.0f, 0.0f, 3.0f), // the right vector
-                                glm::vec3(0.0f, 0.0f, 0.0f), // the up vector
-                                glm::vec3(0.0f, 1.0f, 0.0f)); // direction vector
-
 
     std::unordered_map<RID, Instance> instances; // hash map for fast access;
+    std::unordered_map<RID, Mesh> meshes; //give me id of mesh i give you mesh
+
     static inline RenderingServer* singleton{nullptr};
     static inline Shader* shader{nullptr};
+    static inline Renderer* renderer {nullptr};
 protected:
     inline static RID lastRID;
 };

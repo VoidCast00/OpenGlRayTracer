@@ -34,9 +34,6 @@ Renderer::Renderer():
 
 
 
-    vbo.setBufferData(std::as_bytes(std::span(vertices)));
-    ebo.setBufferData(std::as_bytes(std::span(indices)));
-
 
     vao.attachVertexBuffer(0, vbo.getID(), sizeof(Vertex));
     vao.attachElementBuffer(ebo.getID());
@@ -47,24 +44,11 @@ Renderer::Renderer():
 
     fbo.generateTexture();
 };
-Renderer::~Renderer()
-{
-    vertices.clear();
-    indices.clear();
-}
 
 
-
-
-void Renderer::allocateMem( size_t sizeV, size_t sizeI)
-{
-    vertices.reserve(sizeV + indices.size());
-    indices.reserve(sizeI + indices.size());
-}
-
-void Renderer::DrawElements() const {
+void Renderer::DrawModel(VAO& vao, GLsizei indexCount) const {
     vao.Bind();
-    glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(indices.size()), GL_UNSIGNED_INT, nullptr);
+    glDrawElements(GL_TRIANGLES, indexCount, GL_UNSIGNED_INT, nullptr);
 }
 
 
