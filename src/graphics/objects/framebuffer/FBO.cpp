@@ -28,7 +28,7 @@ void FBO::Unbind() const
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
-GLuint FBO::getTextureID()
+GLuint FBO::getTextureID() const
 {
     return texture_object.getID();
 }

@@ -7,11 +7,11 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include "graphics/objects/framebuffer/FBO.h"
 #include "Node/3d/Camera/Camera3D.h" // this is dangerous
 #include  "graphics/rendering/shader/shader.h"
 #include "Node/node.h"
 #include "graphics/rendering/Server/RenderingServer.h"
-
 
 class Viewport : public Node{
 public:
@@ -27,13 +27,14 @@ public:
 
     void render()
     {
-
+        fbo.Bind();
         // fix no need to calculate it each frame
         projection = glm::perspective(glm::radians(45.0f), static_cast<float>(WIDTH) / static_cast<float>(HEIGHT), 0.1f, 100.0f);
         server->draw(camera->getView(), projection);
+
     }
 
-    GLuint getFBO_ID() noexcept
+    GLuint getFBO_ID() const noexcept
     {
 
         return fbo.getTextureID();
@@ -41,19 +42,21 @@ public:
 
     void resize(int width, int height)
     {
+        if (width == 0 || height == 0) {return;}
         HEIGHT = height;
         WIDTH = width;
         fbo.resize(width, height);
     }
 
-    void present()
+    void present() const
     {
-        render();
         fbo.Unbind();
+
         //glDisable(GL_DEPTH_TEST); // future proofing for 3D
 
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
+        server->drawScreenQuad(getFBO_ID());
     }
 
 

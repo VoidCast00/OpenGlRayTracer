@@ -19,16 +19,18 @@ int main(){
     std::optional<Window> window;
     std::optional<Shader> shader;
     std::optional <Shader> screenShader;
-    std::optional <Renderer> renderer;
     std::optional<ImageObject> texture;
     std::optional<RenderingServer> rendering_server;
+
+    const auto rootNode = std::make_unique<Node>("main");
+    Viewport& viewport = rootNode->addChild(std::make_unique<Viewport>("viewport", &shader.value()));
+
     try{
-        window.emplace(800,800, [&renderer](int w, int h) {
-            if( renderer) { renderer->fbo.resize(w,h); }
+        window.emplace(800,800, [&viewport](int w, int h) {
+             viewport.resize(w,h);
         });
         shader.emplace(generated_shaders::default_vert, generated_shaders::default_frag);
         screenShader.emplace(generated_shaders::screen_vert, generated_shaders::screen_frag);
-        renderer.emplace();
         window->notifyResize(); // resize the window so it calls the  frame buffer resize callback and  resizes the FBO texture into correct size
         texture.emplace(ASSETS_DIR "/textures/container.jpg");
         //@todo compile the image into bytes and store it in code
@@ -40,7 +42,6 @@ int main(){
 
 
     //  TESTING ====================================================
-    const auto rootNode = std::make_unique<Node>("main");
 
     for (int i = 0; i < 10; ++i) {
         Node& middleChild = rootNode->addChild(std::make_unique<Node>("MiddleChild_"+ std::to_string(i)));
@@ -65,7 +66,6 @@ int main(){
 
 
 
-    Viewport& viewport = rootNode->addChild(std::make_unique<Viewport>("viewport", &shader.value(), window->HEIGHT, window->WIDTH));
     Camera3D& camera = rootNode->addChild(std::make_unique<Camera3D>("camera"));
     MeshInstance& mesh = rootNode->addChild(std::make_unique<MeshInstance>("mesh"));
     viewport.setCamera(&camera);

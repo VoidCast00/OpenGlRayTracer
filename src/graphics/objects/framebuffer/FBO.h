@@ -22,7 +22,7 @@ public:
     void resize( int width,int height);
     void generateTexture() const;
     void Bind() const;
-    GLuint getTextureID();
+    GLuint getTextureID() const;
     void Unbind() const;
 };
 

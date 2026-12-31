@@ -7,7 +7,6 @@
 #include "util/non_copyable.h"
 #include <iostream>
 #include  <vector>
-#include "graphics/rendering/renderer/Renderer.h"
 #include <unordered_map>
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
@@ -27,35 +26,20 @@ struct Instance
 class RenderingServer : public non_copyable
 {
 public:
-    RenderingServer(Shader *_shader, Renderer* _renderer, unsigned int w, unsigned int h)
-
-    {
-        //contract_assert(false);   // @todo use contract asert
-        if (singleton == nullptr)
-        {
-            singleton = this;
-        }
-        shader = _shader;
-        renderer = _renderer;
-
-
-}
-
-
-    //@todo setter for everything;
-    static void setShader(Shader* _shader) noexcept
+    RenderingServer(Shader *_shader)
     {
         shader = _shader;
     }
 
+
     RID instanceGenerateRID()
     {
-        const RID newRID  = lastRID + 1;
-        lastRID = newRID;
+        lastRID ++;
+        RID id = lastRID;
 
-        instances[newRID] = Instance{};
+        instances[id] = Instance{};
 
-        return newRID;
+        return id;
     }
 
     void instanceDeleteRID(RID rid)
@@ -64,26 +48,48 @@ public:
     }
 
     void draw(glm::mat4 view, glm::mat4 projection){
+        shader->use();
         shader->setData<glm::mat4>("projection", projection);
         shader->setData<glm::mat4>("view", view);
 
         for (const auto& [rid, _instance] : instances) // switch to std::views::values
         {
             shader->setData<glm::mat4>( "model", _instance.model);
-            const Mesh& mesh = meshes.at(_instance.mesh);
+            try
+            {
+                const Mesh& mesh = meshes.at(_instance.mesh);
+                mesh.vao.Bind();
+                glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, nullptr);
+            }catch (const std::runtime_error& error)
+            {
+                //just skip the rendering of the current mesh
+                continue;
+            }
 
-            mesh.vao.Bind();
-            glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, nullptr);
         }
     }
 
     RID meshCreate(std::span<const Vertex> vertices, std::span<const GLuint> indicies) {
-        RID id = lastRID + 1;
-        Mesh m(vertices, indicies);
-
-        m.indexCount = indicies.size();
-        meshes.emplace(id, std::move(m));
+        lastRID ++;
+        RID id = lastRID;
+        meshes.try_emplace(id, vertices, indicies);
         return id;
+    }
+
+    void instanceSetMesh(RID instanceId, RID meshId )
+    {
+        instances[instanceId].mesh = meshId;
+    }
+
+    void instanceSetTransform(RID instanceId, glm::vec3 pos)
+    {
+        instances[instanceId].model = glm::translate(instances[instanceId].model, pos);
+    }
+
+    void drawScreenQuad() const
+    {
+        screenQuad.vao.Bind();
+        glDrawElements(GL_TRIANGLES, screenQuad.indexCount, GL_UNSIGNED_INT, nullptr);
     }
 
 private:
@@ -93,9 +99,8 @@ private:
     std::unordered_map<RID, Instance> instances; // hash map for fast access;
     std::unordered_map<RID, Mesh> meshes; //give me id of mesh i give you mesh
 
-    static inline RenderingServer* singleton{nullptr};
-    static inline Shader* shader{nullptr};
-    static inline Renderer* renderer {nullptr};
+    Shader* shader{nullptr};
+    Shader* screenShader{nullptr};
 protected:
     inline static RID lastRID;
 };
