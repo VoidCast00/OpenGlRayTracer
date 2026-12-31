@@ -39,7 +39,6 @@ public:
         renderer = _renderer;
 
 
-
 }
 
 
@@ -88,6 +87,8 @@ public:
     }
 
 private:
+    Mesh screenQuad = Mesh::makeScreenQuad();
+
 
     std::unordered_map<RID, Instance> instances; // hash map for fast access;
     std::unordered_map<RID, Mesh> meshes; //give me id of mesh i give you mesh

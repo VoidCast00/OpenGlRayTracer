@@ -46,6 +46,17 @@ public:
         fbo.resize(width, height);
     }
 
+    void present()
+    {
+        render();
+        fbo.Unbind();
+        //glDisable(GL_DEPTH_TEST); // future proofing for 3D
+
+        glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+    }
+
+
 private:
     FBO fbo;
     unsigned int WIDTH, HEIGHT;
