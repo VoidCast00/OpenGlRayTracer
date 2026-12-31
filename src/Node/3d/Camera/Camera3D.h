@@ -17,6 +17,7 @@ public:
 
 
 private:
+
     glm::vec3 cameraTarget = glm::vec3(0.0f, 0.0f, 0.0f);
     glm::vec3 cameraDirectionReverse = glm::normalize(position - cameraTarget);
     glm::vec3 upWorld =  glm::vec3(0.0f, 1.0f, 0.0f);

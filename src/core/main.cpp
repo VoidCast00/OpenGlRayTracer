@@ -22,9 +22,16 @@ int main(){
     std::optional <Renderer> renderer;
     std::optional<ImageObject> texture;
     std::optional<RenderingServer> rendering_server;
+
+
+    const auto rootNode = std::make_unique<Node>("Root");
+    Viewport& viewport = rootNode->addChild(std::make_unique<Viewport>("Viewport", &rendering_server.value()));
+
+
     try{
-        window.emplace(800,800, [&renderer](int w, int h) {
-            if( renderer) { renderer->fbo.resize(w,h); }
+
+        window.emplace(800,800, [ &viewport](int w, int h) {
+             { viewport.resize(w,h); } //@todo chek if exists
         });
         shader.emplace(generated_shaders::default_vert, generated_shaders::default_frag);
         screenShader.emplace(generated_shaders::screen_vert, generated_shaders::screen_frag);
@@ -40,7 +47,6 @@ int main(){
 
 
     //  TESTING ====================================================
-    const auto rootNode = std::make_unique<Node>("main");
 
     for (int i = 0; i < 10; ++i) {
         Node& middleChild = rootNode->addChild(std::make_unique<Node>("MiddleChild_"+ std::to_string(i)));
@@ -65,7 +71,6 @@ int main(){
 
 
 
-    Viewport& viewport = rootNode->addChild(std::make_unique<Viewport>("viewport", &shader.value(), window->HEIGHT, window->WIDTH));
     Camera3D& camera = rootNode->addChild(std::make_unique<Camera3D>("camera"));
     MeshInstance& mesh = rootNode->addChild(std::make_unique<MeshInstance>("mesh"));
     viewport.setCamera(&camera);
@@ -112,7 +117,7 @@ int main(){
 
             texture->bind();
             renderer->DrawModel();
-            viewport.draw();
+            viewport.render();
         renderer->fbo.Unbind();
         //glDisable(GL_DEPTH_TEST); // future proofing for 3D
 
