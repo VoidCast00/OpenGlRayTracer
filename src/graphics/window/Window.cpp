@@ -85,7 +85,7 @@ void Window::framebuffer_size_callback( GLFWwindow *window,  int width,  int hei
 }
 void Window::notifyResize() const {
     int w,h;
-    glfwGetWindowSize(window, &w, &h);
+    glfwGetFramebufferSize(window, &w, &h);
     framebuffer_size_callback(window, w, h);
 }
 

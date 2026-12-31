@@ -11,12 +11,6 @@ FBO::FBO():
 
 
 
-void FBO::generateTexture() const {
-    Bind();
-
-    glNamedFramebufferTexture(ID,GL_COLOR_ATTACHMENT0, texture_object.getID(), 0);
-    Unbind();
-}
 
 void FBO::Bind() const
 {

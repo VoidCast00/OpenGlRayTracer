@@ -10,8 +10,6 @@
 
 class VAO : GLObject
 {
-private:
-	GLuint ID{};
 public:
 	VAO();
 	~VAO();

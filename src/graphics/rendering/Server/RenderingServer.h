@@ -11,6 +11,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include "graphics/objects/framebuffer/FBO.h"
 #include "graphics/rendering/Mesh/Mesh.h"
 #include "graphics/rendering/shader/shader.h"
 using RID =  uint32_t;
@@ -26,9 +27,10 @@ struct Instance
 class RenderingServer : public non_copyable
 {
 public:
-    RenderingServer(Shader *_shader)
+    RenderingServer(Shader *_shader, Shader* _screenShader)
     {
         shader = _shader;
+        screenShader = _screenShader;
     }
 
 
@@ -47,7 +49,7 @@ public:
         instances.erase(rid);
     }
 
-    void draw(glm::mat4 view, glm::mat4 projection){
+    void draw(const glm::mat4& view, const glm::mat4& projection){
         shader->use();
         shader->setData<glm::mat4>("projection", projection);
         shader->setData<glm::mat4>("view", view);
@@ -60,7 +62,7 @@ public:
                 const Mesh& mesh = meshes.at(_instance.mesh);
                 mesh.vao.Bind();
                 glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, nullptr);
-            }catch (const std::runtime_error& error)
+            }catch (const std::exception& error)
             {
                 //just skip the rendering of the current mesh
                 continue;
@@ -83,11 +85,13 @@ public:
 
     void instanceSetTransform(RID instanceId, glm::vec3 pos)
     {
-        instances[instanceId].model = glm::translate(instances[instanceId].model, pos);
+        instances[instanceId].model = glm::translate(glm::mat4(1.0f), pos);
     }
 
-    void drawScreenQuad() const
+    void drawScreenQuad(const FBO& fbo) const
     {
+        fbo.Bind();
+        screenShader->use();
         screenQuad.vao.Bind();
         glDrawElements(GL_TRIANGLES, screenQuad.indexCount, GL_UNSIGNED_INT, nullptr);
     }

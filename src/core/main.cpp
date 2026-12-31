@@ -3,7 +3,6 @@
 #include <GLFW/glfw3.h>
 #include "graphics/window/Window.h"
 #include "graphics/rendering/shader/generated_shaders.h"
-#include "graphics/rendering/renderer/Renderer.h"
 #include "graphics/ImageLoader/ImageObject.h"
 #include <optional>
 #include "Node/node.h"
@@ -23,19 +22,19 @@ int main(){
     std::optional<RenderingServer> rendering_server;
 
     const auto rootNode = std::make_unique<Node>("main");
-    Viewport& viewport = rootNode->addChild(std::make_unique<Viewport>("viewport", &shader.value()));
-
+    Viewport* viewport = nullptr;
     try{
         window.emplace(800,800, [&viewport](int w, int h) {
-             viewport.resize(w,h);
+            if (viewport) { viewport->resize(w,h); }
         });
         shader.emplace(generated_shaders::default_vert, generated_shaders::default_frag);
         screenShader.emplace(generated_shaders::screen_vert, generated_shaders::screen_frag);
-        window->notifyResize(); // resize the window so it calls the  frame buffer resize callback and  resizes the FBO texture into correct size
-        texture.emplace(ASSETS_DIR "/textures/container.jpg");
-        //@todo compile the image into bytes and store it in code
-        rendering_server.emplace(&shader.value(), window->WIDTH, window->HEIGHT );
-    }catch (const std::runtime_error& error) {
+        texture.emplace(ASSETS_DIR "/textures/container.jpg"); //@todo compile into bites so it cna be standalone exec
+        rendering_server.emplace(&shader.value(), &screenShader.value());
+        viewport = &rootNode->addChild(std::make_unique<Viewport>("viewport", &rendering_server.value()));
+        window->notifyResize();
+
+    }catch (const std::logic_error& error) {
         std::cerr << error.what() << std::endl;
         return -1;
     }
@@ -99,33 +98,9 @@ int main(){
         //============//
         window->processInput(&shader.value());
 
-
-
-        //@todo make this whole function commented and split it into smaller more understandable functions
-        renderer->fbo.Bind();
-            //glEnable(GL_DEPTH_TEST); // future proofing for 3D
-
-            glClearColor(0.2f, 0.2333f, 0.3f, 1.0f);
-            glClear(GL_COLOR_BUFFER_BIT);
-            shader->use();
-
-
-            texture->bind();
-            renderer->DrawModel();
-            viewport.render();
-        renderer->fbo.Unbind();
-        //glDisable(GL_DEPTH_TEST); // future proofing for 3D
-
-
-        glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
-
-        screenShader->use();
-        renderer->screenVAO.Bind();
-        glBindTexture(GL_TEXTURE_2D, renderer->fbo.getTextureID());
-        glDrawArrays(GL_TRIANGLES, 0,6);
-
-
+        texture->bind();
+        viewport.render();
+        viewport.present();
 
         //glfw - swap buffers and poll inpout + output events (keypress, mouse move ...);
         //================================================================================//

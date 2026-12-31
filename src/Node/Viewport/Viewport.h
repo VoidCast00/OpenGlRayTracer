@@ -27,7 +27,7 @@ public:
 
     void render()
     {
-        fbo.Bind();
+        glViewport(0, 0, WIDTH, HEIGHT);
         // fix no need to calculate it each frame
         projection = glm::perspective(glm::radians(45.0f), static_cast<float>(WIDTH) / static_cast<float>(HEIGHT), 0.1f, 100.0f);
         server->draw(camera->getView(), projection);
@@ -56,13 +56,13 @@ public:
 
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
-        server->drawScreenQuad(getFBO_ID());
+        server->drawScreenQuad(fbo);
     }
 
 
 private:
     FBO fbo;
-    unsigned int WIDTH, HEIGHT;
+    unsigned int WIDTH{}, HEIGHT{};
     Camera3D* camera {nullptr};
     RenderingServer* server {nullptr};
     glm::mat4 projection;

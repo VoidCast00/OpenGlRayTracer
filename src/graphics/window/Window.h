@@ -4,9 +4,7 @@
 #include  "graphics/rendering/shader/shader.h"
 #include "glad/glad.h"
 #include <GLFW/glfw3.h>
-#include "graphics/rendering/renderer/Renderer.h"
-#include <stdexcept>
-#include <iostream>
+
 #include <functional>
 
 
