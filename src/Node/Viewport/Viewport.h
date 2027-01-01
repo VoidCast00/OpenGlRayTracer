@@ -11,15 +11,15 @@
 #include "Node/3d/Camera/Camera3D.h" // this is dangerous
 #include  "graphics/rendering/shader/shader.h"
 #include "Node/node.h"
-#include "graphics/rendering/Server/RenderingServer.h"
+#include "graphics/rendering/server/RenderingServer.h"
 
 class Viewport : public Node{
 public:
     Viewport(const std::string_view _name ,RenderingServer* _server) :
         Node(_name.data()),
         server(_server)
-    {
-    };
+
+    {    };
 
     void setCamera(Camera3D* _camera)noexcept {
         camera = _camera;
@@ -27,14 +27,16 @@ public:
 
     void render()
     {
+        fbo.Bind();
         glViewport(0, 0, WIDTH, HEIGHT);
+        glClearColor(0.2f, 0.2333f, 0.3f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
         // fix no need to calculate it each frame
-        projection = glm::perspective(glm::radians(45.0f), static_cast<float>(WIDTH) / static_cast<float>(HEIGHT), 0.1f, 100.0f);
         server->draw(camera->getView(), projection);
 
     }
 
-    GLuint getFBO_ID() const noexcept
+    [[nodiscard]] GLuint getFBO_ID() const noexcept
     {
 
         return fbo.getTextureID();
@@ -46,6 +48,8 @@ public:
         HEIGHT = height;
         WIDTH = width;
         fbo.resize(width, height);
+        projection = glm::perspective(glm::radians(45.0f), static_cast<float>(WIDTH) / static_cast<float>(HEIGHT), 0.1f, 100.0f);
+
     }
 
     void present() const
@@ -56,7 +60,7 @@ public:
 
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
-        server->drawScreenQuad(fbo);
+        server->drawScreenQuad(getFBO_ID());
     }
 
 
@@ -65,7 +69,7 @@ private:
     unsigned int WIDTH{}, HEIGHT{};
     Camera3D* camera {nullptr};
     RenderingServer* server {nullptr};
-    glm::mat4 projection;
+    glm::mat4 projection{};
 };
 
 

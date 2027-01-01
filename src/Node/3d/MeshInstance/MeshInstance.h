@@ -5,7 +5,6 @@
 #ifndef OPENGLRAYTRACER_MESHINSTANCE_H
 #define OPENGLRAYTRACER_MESHINSTANCE_H
 
-#include "Data/MeshResource.h"
 #include "glm/glm.hpp"
 #include <glm/gtc/matrix_transform.hpp>
 #include "Node/3d/node_3d.h"
@@ -27,10 +26,6 @@ public:
         return model;
     }
 
-
-
-private:
-    MeshResource* mesh{nullptr};
 };
 
 

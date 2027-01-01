@@ -12,7 +12,7 @@
 #include <glm/gtc/type_ptr.hpp>
 
 #include "graphics/objects/framebuffer/FBO.h"
-#include "graphics/rendering/Mesh/Mesh.h"
+#include "graphics/rendering/mesh/Mesh.h"
 #include "graphics/rendering/shader/shader.h"
 using RID =  uint32_t;
 
@@ -83,14 +83,14 @@ public:
         instances[instanceId].mesh = meshId;
     }
 
-    void instanceSetTransform(RID instanceId, glm::vec3 pos)
+    void instanceSetTransform(RID instanceId, const glm::mat4& model)
     {
-        instances[instanceId].model = glm::translate(glm::mat4(1.0f), pos);
+        instances[instanceId].model = model;
     }
 
-    void drawScreenQuad(const FBO& fbo) const
+    void drawScreenQuad(GLuint TextureId) const
     {
-        fbo.Bind();
+        glBindTexture(GL_TEXTURE_2D, TextureId);
         screenShader->use();
         screenQuad.vao.Bind();
         glDrawElements(GL_TRIANGLES, screenQuad.indexCount, GL_UNSIGNED_INT, nullptr);
