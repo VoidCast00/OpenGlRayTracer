@@ -58,7 +58,6 @@ int main(){
         Node* child = Middle->findChild("3D_0");
         if (child != nullptr)
         {
-            std::cout << "YAYYY" << std::endl;
             child->queueKill();
         }
 
@@ -100,14 +99,14 @@ int main(){
         time += deltaTime;
         //proces input
         //============//
-        camera.position.z = 1;
+
 
         window->processInput(&shader.value());
-
+        camera.position.z = 2;
         glm::mat4 model {1.0f};
         glm::vec3 scale ;
         //model = glm::scale(model, scale );
-        rendering_server->instanceSetTransform(cube,glm::rotate(model, time , glm::vec3(0.5f, 0.5f, 0.5f)));
+        rendering_server->instanceSetTransform(cube,glm::rotate(model, time , glm::vec3(1.0f, 1.0f, 1.0f)));
 
         texture->bind();
         viewport->render();
