@@ -12,6 +12,7 @@ class Node3D : public Node
 {
 public:
     using Node::Node; // constructors arent usable through a derived class by default
+    
     glm::vec3 scale{1.0f};
     glm::vec3 position {};
 

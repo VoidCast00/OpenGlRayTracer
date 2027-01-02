@@ -33,6 +33,7 @@
 
 
 ## - to learn:
+ * Singleton -> service locator (i control the lifetime)
  * c++ 26 `contract_assert` 
  * std::ranges::find in ``<algorithms>``
  * `Done` (almost) 

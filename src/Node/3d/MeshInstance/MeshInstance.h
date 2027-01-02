@@ -8,23 +8,19 @@
 #include "glm/glm.hpp"
 #include <glm/gtc/matrix_transform.hpp>
 #include "Node/3d/node_3d.h"
+#include "Node/3d/VisualInstance3D/VisualInstance3D.h"
 
-
-class MeshInstance : public Node3D
+class MeshInstance : public VisualInstance3D
 {
 public:
-    // IMPORTANT: decision -> store it as pointer so evry same mesh resource shares the mesh or copy it so it really owns it ?
-    explicit MeshInstance(std::string _name):
-        Node3D(_name){};
+    explicit MeshInstance(const std::string& _name):
+        VisualInstance3D(_name){};
 
-    glm::mat4 getModel()
+    void setMesh(std::span<const Vertex> vertices, std::span<const GLuint> indicies)
     {
-        glm::mat4 model{1.0f};
-        model = glm::translate(model, position);
-        //model = model * glm::mat4_cast();
-        model = glm::scale(model, scale);
-        return model;
+        handleMeshCreation(vertices, indicies);
     }
+
 
 };
 

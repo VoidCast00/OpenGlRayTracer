@@ -14,7 +14,7 @@
 #include "graphics/objects/framebuffer/FBO.h"
 #include "graphics/rendering/mesh/Mesh.h"
 #include "graphics/rendering/shader/shader.h"
-using RID =  uint32_t;
+#include "util/rid.h"
 
 struct Instance
 {
